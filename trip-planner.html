@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title data-i18n="tripPlanner.title">مخطط رحلتك – Egypt Trip Planner</title>
+<meta name="description" content="" data-i18n="tripPlanner.description" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0f2744;--navy-mid:#1a3a5c;--blue:#2a5298;--gold:#c9a84c;--gold-light:#f0d080;--gold-pale:#fdf5dd;
+  --ivory:#faf8f3;--parchment:#f5efe0;--ink:#1c1a16;--warm:#6b6560;--success:#2ecc71;--danger:#e74c3c;
+  --shadow:rgba(15,39,68,0.15);--radius:14px;--radius-sm:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Tajawal',sans-serif;background:var(--ivory);color:var(--ink);direction:rtl;overflow-x:hidden;}
+
+/* RTL/LTR Support */
+body.ltr-layout {
+  direction: ltr;
+  text-align: left;
+}
+
+body.ltr-layout .sidebar {
+  border-left: 1px solid rgba(201,168,76,.2);
+  border-right: none;
+}
+
+body.ltr-layout .landmark-card.selected::after {
+  left: auto;
+  right: .5rem;
+}
+
+body.ltr-layout .search-wrap i {
+  left: auto;
+  right: 1.85rem;
+}
+
+/* ─── TOP BAR ─── */
+.topbar{position:fixed;top:0;width:100%;z-index:1000;background:rgba(15,39,68,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,0.3);box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+.topbar-inner{max-width:1400px;margin:auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;}
+.brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--navy);}
+.brand-text strong{display:block;color:#fff;font-size:1rem;line-height:1.2;}
+.brand-text span{display:block;color:var(--gold-light);font-size:.7rem;letter-spacing:.08em;}
+.topbar-nav{display:flex;align-items:center;gap:.5rem;}
+.topbar-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.88rem;font-weight:500;padding:.45rem .85rem;border-radius:6px;transition:all .2s;}
+.topbar-nav a:hover,.topbar-nav a.active{color:var(--gold-light);background:rgba(201,168,76,.12);}
+.topbar-nav a.active{color:var(--gold-light);}
+.lang-select {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ─── LAYOUT ─── */
+.main-layout{display:grid;grid-template-columns:340px 1fr;gap:0;min-height:100vh;padding-top:68px;}
+.sidebar{background:#fff;border-left:1px solid rgba(201,168,76,.2);height:calc(100vh - 68px);overflow-y:auto;position:sticky;top:68px;display:flex;flex-direction:column;}
+.content-area{background:var(--ivory);overflow-y:auto;}
+
+/* ─── SIDEBAR ─── */
+.sidebar-header{background:var(--navy-mid);padding:1.25rem 1.5rem;}
+.sidebar-header h2{font-family:'Amiri',serif;color:#fff;font-size:1.25rem;margin-bottom:.25rem;}
+.sidebar-header p{color:rgba(255,255,255,.6);font-size:.8rem;}
+.search-wrap{padding:1rem 1.25rem;border-bottom:1px solid rgba(201,168,76,.1);position:relative;}
+.search-wrap input{width:100%;padding:.65rem 1rem .65rem 2.5rem;border:1.5px solid #e0dbd0;border-radius:var(--radius-sm);font-family:'Tajawal',sans-serif;font-size:.9rem;transition:border .2s;background:#fff;}
+.search-wrap input:focus{outline:none;border-color:var(--gold);}
+.search-wrap i{position:absolute;left:1.85rem;top:50%;transform:translateY(-50%);color:var(--warm);font-size:.9rem;}
+.filter-bar{padding:.75rem 1.25rem;border-bottom:1px solid rgba(201,168,76,.1);display:flex;gap:.5rem;flex-wrap:wrap;}
+.filter-btn{padding:.35rem .75rem;border:1.5px solid #ddd;border-radius:20px;background:#fff;font-family:'Tajawal',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s;color:var(--warm);}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);background:var(--gold-pale);color:var(--navy);}
+.landmarks-list{flex:1;overflow-y:auto;padding:.75rem;}
+.gov-group{margin-bottom:1rem;}
+.gov-title{font-size:.75rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;padding:.4rem .5rem;display:flex;align-items:center;gap:.4rem;}
+.gov-title::before{content:'';flex:1;height:1px;background:rgba(201,168,76,.25);}
+.landmark-card{background:var(--parchment);border:1.5px solid rgba(201,168,76,.15);border-radius:var(--radius-sm);padding:.9rem;margin-bottom:.6rem;cursor:pointer;transition:all .2s;position:relative;}
+.landmark-card:hover{border-color:var(--gold);transform:translateX(-2px);}
+.landmark-card.selected{background:var(--gold-pale);border-color:var(--gold);box-shadow:0 4px 15px rgba(201,168,76,.25);}
+.landmark-card.selected::after{content:'✓';position:absolute;top:.5rem;left:.5rem;background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;}
+.lm-name{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:.3rem;}
+.lm-meta{display:flex;gap:.75rem;flex-wrap:wrap;}
+.lm-tag{display:flex;align-items:center;gap:.25rem;font-size:.75rem;color:var(--warm);}
+.lm-tag i{font-size:.7rem;}
+.type-badge{display:inline-block;padding:.15rem .55rem;border-radius:10px;font-size:.7rem;font-weight:600;margin-bottom:.3rem;}
+.type-أثرية{background:#fff3cd;color:#856404;}
+.type-دينية{background:#d4edda;color:#155724;}
+.type-طبيعية{background:#d1ecf1;color:#0c5460;}
+.type-ترفيهية{background:#f8d7da;color:#721c24;}
+.sidebar-footer{padding:1rem 1.25rem;border-top:1px solid rgba(201,168,76,.15);background:var(--parchment);}
+.selected-count{font-size:.82rem;color:var(--warm);margin-bottom:.6rem;}
+.selected-count strong{color:var(--navy);}
+.btn-plan{width:100%;padding:.85rem;background:linear-gradient(135deg,var(--gold),#e8c05a);border:none;border-radius:var(--radius-sm);font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);cursor:pointer;transition:all .3s;}
+.btn-plan:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,168,76,.4);}
+.btn-plan:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* ─── CONTENT AREA ─── */
+.content-inner{max-width:960px;margin:0 auto;padding:2rem;}
+.welcome-state{text-align:center;padding:4rem 2rem;}
+.welcome-icon{font-size:4rem;color:var(--gold);margin-bottom:1.5rem;opacity:.7;}
+.welcome-state h2{font-family:'Amiri',serif;font-size:2rem;color:var(--navy);margin-bottom:.75rem;}
+.welcome-state p{color:var(--warm);font-size:1.05rem;line-height:1.8;max-width:480px;margin:0 auto;}
+
+/* ─── PLAN VIEW ─── */
+.plan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap;}
+.plan-header h2{font-family:'Amiri',serif;font-size:1.7rem;color:var(--navy);}
+.plan-actions{display:flex;gap:.6rem;flex-wrap:wrap;}
+.btn-action{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;border:1.5px solid var(--gold);border-radius:var(--radius-sm);background:#fff;color:var(--navy);font-family:'Tajawal',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;}
+.btn-action:hover{background:var(--gold-pale);}
+.btn-action.primary{background:var(--navy);border-color:var(--navy);color:#fff;}
+.btn-action.primary:hover{background:var(--blue);}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:#fff;border-radius:var(--radius-sm);padding:1rem 1.25rem;border:1.5px solid rgba(201,168,76,.15);text-align:center;}
+.stat-card .icon{font-size:1.4rem;margin-bottom:.4rem;}
+.stat-card .val{font-size:1.4rem;font-weight:900;color:var(--navy);line-height:1;}
+.stat-card .label{font-size:.72rem;color:var(--warm);margin-top:.2rem;}
+
+.map-box{background:#fff;border-radius:var(--radius);border:1.5px solid rgba(201,168,76,.2);overflow:hidden;margin-bottom:1.5rem;box-shadow:0 4px 20px var(--shadow);}
+.map-box-header{background:var(--navy-mid);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;}
+.map-box-header h3{color:#fff;font-size:1rem;display:flex;align-items:center;gap:.5rem;}
+#map{height:380px;}
+
+/* Daily Schedule */
+.daily-schedule{margin-bottom:1.5rem;}
+.day-card{background:#fff;border-radius:var(--radius);border:1.5px solid rgba(201,168,76,.15);margin-bottom:1rem;overflow:hidden;box-shadow:0 2px 12px var(--shadow);}
+.day-card-header{background:linear-gradient(135deg,var(--navy-mid),var(--blue));padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;}
+.day-badge{background:var(--gold);color:var(--navy);padding:.3rem .9rem;border-radius:20px;font-size:.78rem;font-weight:700;}
+.day-card-header h3{color:#fff;font-size:1rem;font-family:'Amiri',serif;}
+.day-card-header .day-meta{margin-right:auto;color:rgba(255,255,255,.7);font-size:.8rem;}
+.stops-list{padding:1rem 1.5rem;}
+.stop-item{display:grid;grid-template-columns:60px 1fr auto;gap:1rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--parchment);}
+.stop-item:last-child{border-bottom:none;}
+.stop-time{text-align:center;}
+.stop-time .t{font-size:.95rem;font-weight:700;color:var(--navy);line-height:1;}
+.stop-time .dur{font-size:.72rem;color:var(--warm);margin-top:.2rem;}
+.stop-info h4{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;}
+.stop-info p{font-size:.8rem;color:var(--warm);line-height:1.6;}
+.stop-cost{background:var(--gold-pale);border:1px solid rgba(201,168,76,.3);border-radius:6px;padding:.3rem .7rem;font-size:.8rem;font-weight:700;color:var(--navy);white-space:nowrap;}
+
+.cost-summary{background:var(--navy-mid);border-radius:var(--radius);padding:1.5rem;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.cost-summary h3{font-family:'Amiri',serif;font-size:1.25rem;color:var(--gold-light);grid-column:span 2;margin-bottom:.5rem;}
+.cost-item{display:flex;justify-content:space-between;font-size:.88rem;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.cost-item.total{font-weight:700;font-size:1.1rem;color:var(--gold-light);border-bottom:none;grid-column:span 2;}
+
+.alert-box{background:#fff3cd;border:2px solid var(--gold);border-radius:var(--radius-sm);padding:1rem 1.25rem;display:flex;gap:.75rem;align-items:flex-start;margin-bottom:1.5rem;}
+.alert-box i{color:var(--gold);font-size:1.2rem;margin-top:.1rem;}
+.alert-box p{font-size:.88rem;color:#856404;line-height:1.7;}
+
+/* ─── MODAL ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:var(--radius);padding:2rem;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative;}
+.modal h3{font-family:'Amiri',serif;font-size:1.4rem;color:var(--navy);margin-bottom:1.25rem;}
+.modal-close{position:absolute;top:1rem;left:1rem;background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--warm);}
+.share-options{display:grid;gap:.75rem;}
+.share-btn{display:flex;align-items:center;gap:.85rem;padding:1rem 1.25rem;border:1.5px solid #e0dbd0;border-radius:var(--radius-sm);cursor:pointer;background:#fff;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:600;color:var(--ink);transition:all .2s;width:100%;}
+.share-btn:hover{border-color:var(--gold);background:var(--gold-pale);}
+.share-btn .share-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;flex-shrink:0;}
+.share-icon.link{background:var(--blue);}
+.share-icon.whatsapp{background:#25D366;}
+.share-icon.print{background:var(--navy);}
+.share-icon.pdf{background:#e74c3c;}
+.share-link-input{display:flex;gap:.5rem;margin-top:.75rem;}
+.share-link-input input{flex:1;padding:.65rem 1rem;border:1.5px solid #ddd;border-radius:6px;font-size:.82rem;color:var(--warm);}
+.btn-copy{padding:.65rem 1rem;background:var(--gold);border:none;border-radius:6px;color:var(--navy);font-weight:700;cursor:pointer;font-size:.82rem;font-family:'Tajawal',sans-serif;transition:all .2s;}
+.btn-copy:hover{background:#e8c05a;}
+
+/* ─── UTILITIES ─── */
+.hidden{display:none!important;}
+@media(max-width:900px){
+  .main-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;}
+  .sidebar{height:auto;position:relative;max-height:55vh;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+}
+
+  /* ── Full Nav ── */
+  .topbar-nav{display:flex;list-style:none;gap:.3rem;align-items:center;}
+  .topbar-nav li{position:relative;}
+  .topbar-nav li a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.85rem;font-weight:500;padding:.45rem .8rem;border-radius:6px;transition:all .2s;display:flex;align-items:center;gap:.3rem;white-space:nowrap;}
+  .topbar-nav li a:hover{color:var(--gold-light);background:rgba(201,168,76,.12);}
+  .nav-drop .sub-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;background:rgba(15,39,68,.97);border:1px solid rgba(201,168,76,.25);border-radius:10px;min-width:200px;padding:.4rem;list-style:none;z-index:200;box-shadow:0 16px 40px rgba(0,0,0,.35);}
+  .nav-drop:hover .sub-menu{display:block;animation:dropIn .18s ease;}
+  .nav-drop .sub-menu li a{padding:.55rem .85rem;font-size:.83rem;border-radius:6px;color:rgba(255,255,255,.8);}
+  .nav-drop .sub-menu li a:hover{background:rgba(201,168,76,.18);color:var(--gold-light);}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+  .mobile-toggle{display:none;background:none;border:1px solid rgba(201,168,76,.4);color:var(--gold-light);padding:.45rem .7rem;border-radius:6px;cursor:pointer;font-size:1rem;}
+  @media(max-width:960px){
+    .mobile-toggle{display:flex;align-items:center;}
+    .topbar-nav{display:none;position:fixed;top:68px;inset-inline:0;background:rgba(15,39,68,.98);flex-direction:column;padding:1rem;border-top:1px solid rgba(201,168,76,.2);gap:.25rem;}
+    .topbar-nav.open{display:flex;}
+    .nav-drop .sub-menu{position:static;display:none;background:rgba(255,255,255,.05);border:none;box-shadow:none;padding:.2rem 0 .2rem 1rem;}
+    .nav-drop:hover .sub-menu{display:block;}
+    .topbar-inner{justify-content:space-between;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo-wrap" aria-label="Holy Family Trail – الرئيسية">
+  <img src="images/logo/logo192.png" alt="Holy Family Trail Logo" style="height: 50px; width: auto;">
+  <div class="logo-text">
+    <strong data-i18n="site.name">مسار العائلة المقدسة</strong>
+    <span data-i18n="site.fullName">Holy Family Trail · Egypt</span>
+  </div>
+</a>
+
+    <ul class="topbar-nav" id="navMenu">
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li class="nav-drop">
+        <a href="#"><span data-i18n="nav.destinations">الوجهات</span> <i class="fas fa-chevron-down" style="font-size:.65rem;"></i></a>
+        <ul class="sub-menu">
+          <li><a href="sharqia.html" data-i18n="nav.sharqia">الشرقية والدلتا</a></li>
+          <li><a href="beheira.html" data-i18n="nav.beheira">البحيرة – وادي النطرون</a></li>
+          <li><a href="cairo.html" data-i18n="nav.cairo">القاهرة</a></li>
+          <li><a href="minya.html" data-i18n="nav.minya">المنيا</a></li>
+          <li><a href="asyut.html" data-i18n="nav.asyut">أسيوط</a></li>
+        </ul>
+      </li>
+      <li class="nav-drop">
+        <a href="#"><span data-i18n="nav.activities">الأنشطة</span> <i class="fas fa-chevron-down" style="font-size:.65rem;"></i></a>
+        <ul class="sub-menu">
+          <li><a href="religious_visits.html" data-i18n="nav.religiousVisits">الحج الروحي</a></li>
+          <li><a href="heritage.html" data-i18n="nav.heritage">استكشاف التراث</a></li>
+          <li><a href="nature.html" data-i18n="nav.nature">الطبيعة والهدوء</a></li>
+          <li><a href="coptic_culture.html" data-i18n="nav.copticCulture">الثقافة القبطية</a></li>
+          <li><a href="local_cuisine.html" data-i18n="nav.localCuisine">المأكولات المحلية</a></li>
+        </ul>
+      </li>
+      <li class="nav-drop active-drop">
+        <a href="#" style="color:var(--gold-light);"><span data-i18n="nav.plan">خطط &amp; احجز</span> <i class="fas fa-chevron-down" style="font-size:.65rem;"></i></a>
+        <ul class="sub-menu">
+          <li><a href="trip-planner.html"><i class="fas fa-route" style="margin-left:.4rem;color:var(--gold);"></i> <span data-i18n="nav.tripPlanner">مخطط رحلتك</span></a></li>
+          <li><a href="booking.html"><i class="fas fa-calendar-check" style="margin-left:.4rem;color:var(--gold);"></i> <span data-i18n="nav.booking">حجز البرامج السياحية</span></a></li>
+        </ul>
+      </li>
+      <li><a href="history.html" data-i18n="footer.history">التاريخ</a></li>
+      <li><a href="faq.html" data-i18n="footer.faq">الأسئلة الشائعة</a></li>
+      <li><a href="contact_us.html" data-i18n="footer.contact">تواصل معنا</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" onclick="document.getElementById('navMenu').classList.toggle('open')">
+      <i class="fas fa-bars"></i>
+    </button>
+    <select class="lang-select" aria-label="اختر اللغة">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="es">Español</option>
+                <option value="pl">Polski</option>
+                <option value="ru">Русский</option>
+                <option value="pt">Português</option>
+                <option value="ko">한국어</option>
+                <option value="zh">中文</option>
+            </select>
+  </div>
+</nav>
+
+<div class="main-layout">
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-map-marker-alt" style="color:var(--gold-light);margin-left:.5rem;"></i> <span data-i18n="tripPlanner.sidebar.title">المعالم السياحية</span></h2>
+      <p data-i18n="tripPlanner.sidebar.subtitle">اختر المعالم لبناء مسارك</p>
+    </div>
+
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" data-i18n-placeholder="tripPlanner.search.placeholder" placeholder="ابحث عن معلم..."/>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" data-i18n="tripPlanner.filter.all">الكل</button>
+      <button class="filter-btn" data-filter="أثرية" data-i18n="tripPlanner.filter.historical">🏛 أثرية</button>
+      <button class="filter-btn" data-filter="دينية" data-i18n="tripPlanner.filter.religious">⛪ دينية</button>
+      <button class="filter-btn" data-filter="طبيعية" data-i18n="tripPlanner.filter.natural">🌿 طبيعية</button>
+      <button class="filter-btn" data-filter="ترفيهية" data-i18n="tripPlanner.filter.entertainment">🎭 ترفيهية</button>
+    </div>
+
+    <div class="landmarks-list" id="landmarksList"></div>
+
+    <div class="sidebar-footer">
+      <div class="selected-count" id="selectedCount" data-i18n="tripPlanner.selected.none">لم يتم اختيار أي معلم بعد</div>
+      <button class="btn-plan" id="btnBuildPlan" disabled onclick="buildPlan()">
+        <i class="fas fa-magic" style="margin-left:.5rem;"></i> <span data-i18n="tripPlanner.buildPlan">بناء برنامج الرحلة</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── CONTENT ── -->
+  <main class="content-area">
+    <div class="content-inner">
+      <!-- Welcome state -->
+      <div class="welcome-state" id="welcomeState">
+        <div class="welcome-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h2 data-i18n="tripPlanner.welcome.title">خطّط رحلتك في مصر</h2>
+        <p data-i18n="tripPlanner.welcome.subtitle">اختر المعالم السياحية من القائمة الجانبية وسنبني لك برنامجاً يومياً مفصلاً مع خريطة تفاعلية وتقدير للتكاليف.</p>
+        <br/>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;max-width:480px;margin:1rem auto 0;">
+          <div style="text-align:center;padding:1rem;background:#fff;border-radius:10px;border:1px solid rgba(201,168,76,.15);">
+            <div style="font-size:1.8rem;margin-bottom:.4rem;">🗺️</div>
+            <div style="font-size:.8rem;color:var(--warm);" data-i18n="tripPlanner.features.smartRoute">مسار ذكي</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:#fff;border-radius:10px;border:1px solid rgba(201,168,76,.15);">
+            <div style="font-size:1.8rem;margin-bottom:.4rem;">📅</div>
+            <div style="font-size:.8rem;color:var(--warm);" data-i18n="tripPlanner.features.dailySchedule">جدول يومي</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:#fff;border-radius:10px;border:1px solid rgba(201,168,76,.15);">
+            <div style="font-size:1.8rem;margin-bottom:.4rem;">💰</div>
+            <div style="font-size:.8rem;color:var(--warm);" data-i18n="tripPlanner.features.costEstimate">تقدير التكلفة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan view (hidden initially) -->
+      <div id="planView" class="hidden">
+        <div class="plan-header">
+          <h2><i class="fas fa-route" style="color:var(--gold);margin-left:.5rem;"></i> <span data-i18n="tripPlanner.plan.title">برنامج رحلتك</span></h2>
+          <div class="plan-actions">
+            <button class="btn-action" onclick="openShareModal()"><i class="fas fa-share-alt"></i> <span data-i18n="tripPlanner.actions.share">مشاركة</span></button>
+            <button class="btn-action primary" onclick="printPlan()"><i class="fas fa-print"></i> <span data-i18n="tripPlanner.actions.print">طباعة</span></button>
+            <button class="btn-action" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> <span data-i18n="tripPlanner.actions.pdf">PDF</span></button>
+          </div>
+        </div>
+
+        <div id="multiDayAlert" class="alert-box hidden">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p><span data-i18n="tripPlanner.alert.multiDay">تنبيه: البرنامج المختار يتجاوز يوم واحد (</span><span id="totalDaysAlert"></span> <span data-i18n="tripPlanner.alert.days">أيام</span><span>). تأكد من حجز الإقامة المناسبة.</span></p>
+        </div>
+
+        <div class="stats-row" id="statsRow"></div>
+
+        <div class="map-box">
+          <div class="map-box-header">
+            <h3><i class="fas fa-map"></i> <span data-i18n="tripPlanner.map.title">الخريطة التفاعلية</span></h3>
+            <span style="color:rgba(255,255,255,.6);font-size:.8rem;" data-i18n="tripPlanner.map.optimal">المسار الأمثل</span>
+          </div>
+          <div id="map"></div>
+        </div>
+
+        <div class="daily-schedule" id="dailySchedule"></div>
+
+        <div class="cost-summary" id="costSummary"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeShareModal()"><i class="fas fa-times"></i></button>
+    <h3><i class="fas fa-share-alt" style="color:var(--gold);margin-left:.5rem;"></i> <span data-i18n="tripPlanner.modal.shareTitle">مشاركة البرنامج</span></h3>
+    <div class="share-options">
+      <button class="share-btn" onclick="copyLink()">
+        <div class="share-icon link"><i class="fas fa-link"></i></div>
+        <span data-i18n="tripPlanner.modal.copyLink">نسخ الرابط المباشر</span>
+      </button>
+      <button class="share-btn" onclick="shareWhatsApp()">
+        <div class="share-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+        <span data-i18n="tripPlanner.modal.whatsapp">مشاركة عبر واتساب</span>
+      </button>
+      <button class="share-btn" onclick="printPlan()">
+        <div class="share-icon print"><i class="fas fa-print"></i></div>
+        <span data-i18n="tripPlanner.modal.print">طباعة البرنامج</span>
+      </button>
+      <button class="share-btn" onclick="downloadPDF()">
+        <div class="share-icon pdf"><i class="fas fa-file-pdf"></i></div>
+        <span data-i18n="tripPlanner.modal.pdf">تنزيل PDF منسق</span>
+      </button>
+    </div>
+    <div class="share-link-input">
+      <input type="text" id="shareUrl" readonly value="https://holyfamilytrail.netlify.app/planner?plan="/>
+      <button class="btn-copy" onclick="copyLink()"><span data-i18n="common.copy">نسخ</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ────── DATABASE ──────
+const LANDMARKS = [
+  // CAIRO
+  {id:'giza-pyramids',name:'أهرامات الجيزة',gov:'الجيزة',type:'أثرية',lat:29.9792,lng:31.1342,duration:180,ticket:250,transport:0,desc:'إحدى عجائب الدنيا السبع – الهرم الأكبر وأبو الهول'},
+  {id:'egyptian-museum',name:'المتحف المصري',gov:'القاهرة',type:'أثرية',lat:30.0478,lng:31.2336,duration:150,ticket:200,transport:0,desc:'أكبر مجموعة للآثار المصرية في العالم'},
+  {id:'saladin-citadel',name:'قلعة صلاح الدين',gov:'القاهرة',type:'أثرية',lat:30.0287,lng:31.2598,duration:120,ticket:120,transport:0,desc:'قلعة تاريخية تطل على القاهرة تأسست 1176م'},
+  {id:'hanging-church',name:'الكنيسة المعلقة',gov:'القاهرة',type:'دينية',lat:30.0054,lng:31.2296,duration:60,ticket:0,transport:0,desc:'من أقدم كنائس مصر بالقاهرة القبطية'},
+  {id:'khan-khalili',name:'خان الخليلي',gov:'القاهرة',type:'ترفيهية',lat:30.0477,lng:31.2622,duration:90,ticket:0,transport:0,desc:'أشهر أسواق القاهرة التاريخية – حي الحسين'},
+  {id:'cairo-tower',name:'برج القاهرة',gov:'القاهرة',type:'ترفيهية',lat:30.0459,lng:31.2243,duration:60,ticket:80,transport:0,desc:'أعلى برج في مصر بارتفاع 187م على الجزيرة'},
+  {id:'gca-museum',name:'المتحف المصري الكبير',gov:'الجيزة',type:'أثرية',lat:29.9875,lng:31.1134,duration:240,ticket:400,transport:0,desc:'أكبر متحف أثري في العالم – افتتح 2023'},
+  // LUXOR
+  {id:'karnak',name:'معبد الكرنك',gov:'الأقصر',type:'أثرية',lat:25.7189,lng:32.6573,duration:150,ticket:200,transport:0,desc:'أكبر معقد معبدي في العالم القديم'},
+  {id:'valley-kings',name:'وادي الملوك',gov:'الأقصر',type:'أثرية',lat:25.7402,lng:32.6014,duration:180,ticket:200,transport:0,desc:'مقابر ملوك الفراعنة في الضفة الغربية'},
+  {id:'luxor-temple',name:'معبد الأقصر',gov:'الأقصر',type:'أثرية',lat:25.6995,lng:32.6392,duration:90,ticket:140,transport:0,desc:'معبد رائع على ضفاف النيل يضاء ليلاً'},
+  {id:'hatshepsut',name:'معبد حتشبسوت',gov:'الأقصر',type:'أثرية',lat:25.7379,lng:32.6061,duration:90,ticket:140,transport:0,desc:'معبد الملكة حتشبسوت الأنثروبولوجي الفريد'},
+  // ASWAN
+  {id:'philae',name:'معبد فيلة',gov:'أسوان',type:'أثرية',lat:24.0197,lng:32.8836,duration:120,ticket:180,transport:30,desc:'جزيرة المعابد المنقولة من الفيضان'},
+  {id:'abu-simbel',name:'معبد أبو سمبل',gov:'أسوان',type:'أثرية',lat:22.3372,lng:31.6258,duration:180,ticket:300,transport:80,desc:'معبد رمسيس الثاني الضخم – عجيبة الهندسة الفرعونية'},
+  {id:'aswan-dam',name:'السد العالي',gov:'أسوان',type:'ترفيهية',lat:23.9690,lng:32.8779,duration:60,ticket:0,transport:0,desc:'أحد أعظم المشاريع الهندسية في القرن العشرين'},
+  // MINYA
+  {id:'virgin-mary-cave',name:'كهف العذراء – المطرية',gov:'القاهرة',type:'دينية',lat:30.1235,lng:31.3301,duration:60,ticket:0,transport:0,desc:'موقع مقدس زارته العائلة المقدسة'},
+  {id:'deir-muharraq',name:'دير المحرق',gov:'أسيوط',type:'دينية',lat:27.5647,lng:30.9562,duration:90,ticket:0,transport:0,desc:'أقدس موقع مسيحي في مصر – تل العمارنة'},
+  {id:'tel-el-amarna',name:'تل العمارنة',gov:'المنيا',type:'أثرية',lat:27.6450,lng:30.8977,duration:120,ticket:100,transport:0,desc:'عاصمة فرعون آخناتون الثورية'},
+  // BEHEIRA
+  {id:'wadi-natrun',name:'أديرة وادي النطرون',gov:'البحيرة',type:'دينية',lat:30.3497,lng:30.3246,duration:180,ticket:0,transport:0,desc:'أربعة أديرة قبطية عريقة في الصحراء الغربية'},
+  // SHARQIA
+  {id:'tal-basta',name:'تل بسطا',gov:'الشرقية',type:'أثرية',lat:30.5681,lng:31.5126,duration:90,ticket:50,transport:0,desc:'موقع مدينة بوباستيس الأثرية وآثار القطط'},
+  {id:'sakha',name:'مدينة سخا الأثرية',gov:'الغربية',type:'أثرية',lat:31.0836,lng:30.9467,duration:60,ticket:30,transport:0,desc:'إحدى محطات رحلة العائلة المقدسة'},
+  // NATURAL
+  {id:'siwa',name:'واحة سيوة',gov:'مطروح',type:'طبيعية',lat:29.2030,lng:25.5195,duration:240,ticket:0,transport:0,desc:'واحة صحراوية ساحرة بعيون طبيعية ومعابد أمازيغية'},
+  {id:'white-desert',name:'الصحراء البيضاء',gov:'الوادي الجديد',type:'طبيعية',lat:27.3686,lng:28.3078,duration:180,ticket:0,transport:0,desc:'تكوينات صخرية بيضاء أسطورية في الصحراء الغربية'},
+  // ALEX
+  {id:'alex-library',name:'مكتبة الإسكندرية',gov:'الإسكندرية',type:'ترفيهية',lat:31.2089,lng:29.9092,duration:120,ticket:70,transport:0,desc:'مكتبة العصر الحديث على شاطئ البحر المتوسط'},
+  {id:'qaitbay',name:'قلعة قايتباي',gov:'الإسكندرية',type:'أثرية',lat:31.2138,lng:29.8854,duration:90,ticket:60,transport:0,desc:'قلعة تاريخية بنيت على موقع فنار الإسكندرية'},
+];
+
+const GOV_ORDER = ['القاهرة','الجيزة','الأقصر','أسوان','المنيا','أسيوط','البحيرة','الشرقية','الغربية','مطروح','الوادي الجديد','الإسكندرية'];
+let selected = new Set();
+let currentFilter = 'all';
+let searchQ = '';
+let mapInstance = null;
+
+// ────── RENDER LANDMARKS ──────
+function renderLandmarks(){
+  const list = document.getElementById('landmarksList');
+  list.innerHTML='';
+  const byGov={};
+  LANDMARKS.forEach(lm=>{
+    if(currentFilter!=='all' && lm.type!==currentFilter) return;
+    if(searchQ && !lm.name.includes(searchQ) && !lm.gov.includes(searchQ) && !lm.desc.includes(searchQ)) return;
+    if(!byGov[lm.gov]) byGov[lm.gov]=[];
+    byGov[lm.gov].push(lm);
+  });
+  GOV_ORDER.forEach(gov=>{
+    if(!byGov[gov]||!byGov[gov].length) return;
+    const grp=document.createElement('div');
+    grp.className='gov-group';
+    grp.innerHTML=`<div class="gov-title"><i class="fas fa-map-pin"></i> ${gov}</div>`;
+    byGov[gov].forEach(lm=>{
+      const card=document.createElement('div');
+      card.className='landmark-card'+(selected.has(lm.id)?' selected':'');
+      card.innerHTML=`
+        <span class="type-badge type-${lm.type}">${lm.type}</span>
+        <div class="lm-name">${lm.name}</div>
+        <div class="lm-meta">
+          <span class="lm-tag"><i class="fas fa-clock"></i> ${lm.duration} <span data-i18n="tripPlanner.time.minutes">دقيقة</span></span>
+          <span class="lm-tag"><i class="fas fa-ticket-alt"></i> ${lm.ticket?lm.ticket+' ج':'<span data-i18n="tripPlanner.price.free">مجاناً</span>'}</span>
+        </div>
+        <div style="font-size:.75rem;color:var(--warm);margin-top:.3rem;">${lm.desc}</div>`;
+      card.onclick=()=>toggleLandmark(lm.id);
+      grp.appendChild(card);
+    });
+    list.appendChild(grp);
+  });
+}
+
+function toggleLandmark(id){
+  if(selected.has(id)) selected.delete(id);
+  else selected.add(id);
+  updateSelectedCount();
+  renderLandmarks();
+}
+
+function updateSelectedCount(){
+  const n=selected.size;
+  const el=document.getElementById('selectedCount');
+  if (n) {
+    el.innerHTML = `<span data-i18n="tripPlanner.selected.count">تم اختيار</span> <strong>${n}</strong> <span data-i18n="tripPlanner.selected.sites">معلم</span>`;
+  } else {
+    el.setAttribute('data-i18n', 'tripPlanner.selected.none');
+    el.innerHTML = 'لم يتم اختيار أي معلم بعد';
+  }
+  document.getElementById('btnBuildPlan').disabled=n<1;
+}
+
+// ────── FILTERS ──────
+document.getElementById('filterBar').addEventListener('click',e=>{
+  const btn=e.target.closest('.filter-btn');
+  if(!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter=btn.dataset.filter;
+  renderLandmarks();
+});
+document.getElementById('searchInput').addEventListener('input',e=>{
+  searchQ=e.target.value.trim();
+  renderLandmarks();
+});
+
+// ────── BUILD PLAN ──────
+function buildPlan(){
+  const items=LANDMARKS.filter(l=>selected.has(l.id));
+  // Sort: group by gov, minimize travel
+  const sorted=optimizeRoute(items);
+
+  // Calculate stats
+  const totalMin=sorted.reduce((s,l)=>s+l.duration,0);
+  const totalHours=(totalMin/60).toFixed(1);
+  const workdayMins=8*60; // 8 hours per day
+  const totalDays=Math.ceil(totalMin/workdayMins);
+  const totalTickets=sorted.reduce((s,l)=>s+l.ticket,0);
+  const totalTransport=sorted.reduce((s,l)=>s+l.transport,0);
+  const estFood=totalDays*200;
+  const totalCost=totalTickets+totalTransport+estFood;
+
+  // Show plan
+  document.getElementById('welcomeState').classList.add('hidden');
+  document.getElementById('planView').classList.remove('hidden');
+
+  // Alert if multiday
+  if(totalDays>1){
+    document.getElementById('multiDayAlert').classList.remove('hidden');
+    document.getElementById('totalDaysAlert').textContent=totalDays;
+  } else {
+    document.getElementById('multiDayAlert').classList.add('hidden');
+  }
+
+  // Stats
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat-card"><div class="icon">🗺️</div><div class="val">${sorted.length}</div><div class="label" data-i18n="tripPlanner.stats.sites">معلم سياحي</div></div>
+    <div class="stat-card"><div class="icon">⏱️</div><div class="val">${totalHours}</div><div class="label" data-i18n="tripPlanner.stats.hours">ساعة إجمالية</div></div>
+    <div class="stat-card"><div class="icon">📅</div><div class="val">${totalDays}</div><div class="label" data-i18n="tripPlanner.stats.days">يوم مطلوب</div></div>
+    <div class="stat-card"><div class="icon">💰</div><div class="val">${totalCost}</div><div class="label" data-i18n="tripPlanner.stats.cost">تكلفة تقديرية (ج.م)</div></div>
+  `;
+
+  // Map
+  initMap(sorted);
+
+  // Daily schedule
+  buildDailySchedule(sorted,totalDays);
+
+  // Cost summary
+  document.getElementById('costSummary').innerHTML=`
+    <h3><i class="fas fa-calculator" style="margin-left:.5rem;"></i> <span data-i18n="tripPlanner.cost.title">ملخص التكاليف التقديرية</span></h3>
+    <div class="cost-item"><span data-i18n="tripPlanner.cost.tickets">تذاكر الدخول</span><span>${totalTickets} <span data-i18n="tripPlanner.cost.currency">ج.م</span></span></div>
+    <div class="cost-item"><span data-i18n="tripPlanner.cost.transport">مصاريف التنقل</span><span>${totalTransport} <span data-i18n="tripPlanner.cost.currency">ج.م</span></span></div>
+    <div class="cost-item"><span data-i18n="tripPlanner.cost.meals">الوجبات</span><span>${estFood} <span data-i18n="tripPlanner.cost.currency">ج.م</span></span></div>
+    <div class="cost-item total"><span data-i18n="tripPlanner.cost.total">الإجمالي التقديري</span><span>${totalCost} <span data-i18n="tripPlanner.cost.currency">ج.م</span></span></div>
+  `;
+
+  // Build share URL
+  const ids=[...selected].join(',');
+  document.getElementById('shareUrl').value=`${location.href.split('?')[0]}?plan=${ids}`;
+
+  document.getElementById('planView').scrollIntoView({behavior:'smooth'});
+}
+
+function optimizeRoute(items){
+  // Group by governorate to minimize travel
+  const grouped={};
+  items.forEach(i=>{
+    if(!grouped[i.gov]) grouped[i.gov]=[];
+    grouped[i.gov].push(i);
+  });
+  const result=[];
+  Object.values(grouped).forEach(g=>result.push(...g));
+  return result;
+}
+
+function buildDailySchedule(items,totalDays){
+  const container=document.getElementById('dailySchedule');
+  container.innerHTML='';
+  const workdayMins=8*60;
+  let itemIdx=0;
+  for(let day=1;day<=totalDays;day++){
+    let dayMins=0;
+    const dayItems=[];
+    while(itemIdx<items.length && dayMins+items[itemIdx].duration<=workdayMins){
+      dayItems.push(items[itemIdx]);
+      dayMins+=items[itemIdx].duration;
+      itemIdx++;
+    }
+    if(!dayItems.length) break;
+    const card=document.createElement('div');
+    card.className='day-card';
+    let startMin=9*60;
+    let stopsHTML='';
+    dayItems.forEach((lm,i)=>{
+      const h=Math.floor(startMin/60).toString().padStart(2,'0');
+      const m=(startMin%60).toString().padStart(2,'0');
+      const endMin=startMin+lm.duration;
+      const eh=Math.floor(endMin/60).toString().padStart(2,'0');
+      const em=(endMin%60).toString().padStart(2,'0');
+      stopsHTML+=`
+        <div class="stop-item">
+          <div class="stop-time">
+            <div class="t">${h}:${m}</div>
+            <div class="dur">${lm.duration}<span data-i18n="tripPlanner.time.min">د</span></div>
+          </div>
+          <div class="stop-info">
+            <h4>${lm.name}</h4>
+            <p>${lm.desc} · ${lm.gov}</p>
+          </div>
+          <div class="stop-cost">${lm.ticket?lm.ticket+' <span data-i18n="tripPlanner.cost.currency">ج.م</span>':'<span data-i18n="tripPlanner.price.free">مجاناً</span>'}</div>
+        </div>`;
+      startMin=endMin+30; // 30 min travel between
+    });
+    card.innerHTML=`
+      <div class="day-card-header">
+        <span class="day-badge"><span data-i18n="tripPlanner.schedule.day">اليوم</span> ${day}</span>
+        <h3>${dayItems.map(d=>d.name).slice(0,2).join(' – ')}${dayItems.length>2?' وأكثر':''}</h3>
+        <span class="day-meta">${dayItems.length} <span data-i18n="tripPlanner.schedule.sites">معالم</span> · ${Math.round(dayMins/60)} <span data-i18n="tripPlanner.time.hours">ساعات</span></span>
+      </div>
+      <div class="stops-list">${stopsHTML}</div>`;
+    container.appendChild(card);
+  }
+}
+
+// ────── MAP ──────
+function initMap(items){
+  if(mapInstance){mapInstance.remove();mapInstance=null;}
+  mapInstance=L.map('map');
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapInstance);
+  const bounds=[];
+  const colors={أثرية:'#c9a84c',دينية:'#2ecc71',طبيعية:'#3498db',ترفيهية:'#e74c3c'};
+  items.forEach((lm,i)=>{
+    const color=colors[lm.type]||'#2a5298';
+    const icon=L.divIcon({className:'',html:`<div style="background:${color};color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+    L.marker([lm.lat,lm.lng],{icon}).addTo(mapInstance)
+      .bindPopup(`<strong>${lm.name}</strong><br>${lm.gov} · ${lm.duration} <span data-i18n="tripPlanner.time.minutes">دقيقة</span>`);
+    bounds.push([lm.lat,lm.lng]);
+  });
+  if(items.length>1){
+    L.polyline(items.map(l=>[l.lat,l.lng]),{color:'#2a5298',weight:2,dashArray:'6,8',opacity:.7}).addTo(mapInstance);
+  }
+  if(bounds.length) mapInstance.fitBounds(bounds,{padding:[30,30]});
+}
+
+// ────── SHARE / PRINT ──────
+function openShareModal(){document.getElementById('shareModal').classList.add('open');}
+function closeShareModal(){document.getElementById('shareModal').classList.remove('open');}
+function copyLink(){
+  navigator.clipboard.writeText(document.getElementById('shareUrl').value);
+  alert('تم نسخ الرابط!');
+}
+function shareWhatsApp(){
+  const url=encodeURIComponent(document.getElementById('shareUrl').value);
+  const text=encodeURIComponent('شاهد برنامج رحلتي السياحية في مصر 🇪🇬');
+  window.open(`https://wa.me/?text=${text}%20${url}`,'_blank');
+}
+function printPlan(){
+  window.print();
+}
+function downloadPDF(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(18);
+  doc.setTextColor(26,58,92);
+  doc.text('Egypt Trip Plan - برنامج رحلتك',105,20,{align:'center'});
+  doc.setFontSize(11);
+  doc.setFont('helvetica','normal');
+  doc.setTextColor(100,100,100);
+  doc.text('Generated by Holy Family Trail Egypt - Trip Planner',105,28,{align:'center'});
+  doc.setDrawColor(201,168,76);
+  doc.setLineWidth(.8);
+  doc.line(15,32,195,32);
+  let y=42;
+  const items=LANDMARKS.filter(l=>selected.has(l.id));
+  items.forEach((lm,i)=>{
+    if(y>270){doc.addPage();y=20;}
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(12);
+    doc.setTextColor(26,58,92);
+    doc.text(`${i+1}. ${lm.name}`,15,y);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(100,100,100);
+    doc.text(`Governorate: ${lm.gov}  |  Type: ${lm.type}  |  Duration: ${lm.duration} min  |  Ticket: ${lm.ticket||'Free'} EGP`,15,y+6);
+    doc.text(lm.desc,15,y+12);
+    y+=22;
+  });
+  doc.save('egypt-trip-plan.pdf');
+}
+
+// ────── INIT ──────
+renderLandmarks();
+
+// Load from URL params
+const params=new URLSearchParams(location.search);
+if(params.get('plan')){
+  params.get('plan').split(',').forEach(id=>selected.add(id));
+  updateSelectedCount();
+  renderLandmarks();
+  buildPlan();
+}
+</script>
+
+<!-- ===================== i18n Script ===================== -->
+<script src="js/i18n.js"></script>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="background:#0a1628;color:rgba(255,255,255,.7);padding:4rem 1.5rem 2rem;font-family:'Tajawal',sans-serif;direction:rtl;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(201,168,76,.15);">
+      <div>
+        <strong style="display:block;font-family:'Amiri',serif;font-size:1.3rem;color:#fff;margin-bottom:.25rem;" data-i18n="site.name">مسار العائلة المقدسة</strong>
+        <em style="display:block;color:#f0d080;font-size:.8rem;margin-bottom:1rem;font-style:normal;letter-spacing:.08em;" data-i18n="site.fullName">Holy Family Trail · Egypt</em>
+        <p style="font-size:.88rem;line-height:1.7;margin-bottom:1.25rem;" data-i18n="site.tagline">رحلة روحية تاريخية عبر أرض مصر على خطى العائلة المقدسة — مسيرة ألفَي عام من الإيمان والتراث والسلام.</p>
+        <div style="display:flex;gap:.6rem;">
+          <a href="https://www.facebook.com/experienceholyfamilytrial" style="width:36px;height:36px;border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);text-decoration:none;transition:all .25s;" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" style="width:36px;height:36px;border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);text-decoration:none;" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="width:36px;height:36px;border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);text-decoration:none;" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <nav aria-label="روابط المسار">
+        <h4 style="color:#f0d080;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem;" data-i18n="footer.trail">المسار</h4>
+        <ul style="list-style:none;">
+          <li style="margin-bottom:.55rem;"><a href="history.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s;" data-i18n="footer.history">تاريخ المسار</a></li>
+          <li style="margin-bottom:.55rem;"><a href="trip-planner.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s;" data-i18n="nav.tripPlanner">مخطط رحلتك</a></li>
+          <li style="margin-bottom:.55rem;"><a href="booking.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s;" data-i18n="nav.booking">حجز البرامج السياحية</a></li>
+          <li style="margin-bottom:.55rem;"><a href="faq.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s;" data-i18n="footer.faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="روابط الوجهات">
+        <h4 style="color:#f0d080;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem;" data-i18n="nav.destinations">الوجهات</h4>
+        <ul style="list-style:none;">
+          <li style="margin-bottom:.55rem;"><a href="sharqia.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;" data-i18n="nav.sharqia">الشرقية والدلتا</a></li>
+          <li style="margin-bottom:.55rem;"><a href="cairo.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;" data-i18n="nav.cairo">القاهرة</a></li>
+          <li style="margin-bottom:.55rem;"><a href="beheira.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;" data-i18n="nav.beheira">وادي النطرون</a></li>
+          <li style="margin-bottom:.55rem;"><a href="minya.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;" data-i18n="nav.minya">المنيا</a></li>
+          <li style="margin-bottom:.55rem;"><a href="asyut.html" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;" data-i18n="nav.asyut">أسيوط</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4 style="color:#f0d080;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem;" data-i18n="footer.contact">تواصل معنا</h4>
+        <ul style="list-style:none;">
+          <li style="margin-bottom:.7rem;font-size:.88rem;display:flex;align-items:center;gap:.5rem;"><i class="fas fa-phone" style="color:#c9a84c;width:16px;"></i> <a href="tel:+20-01062210977" style="color:rgba(255,255,255,.6);text-decoration:none;">+20 01062210977</a></li>
+          <li style="margin-bottom:.7rem;font-size:.88rem;display:flex;align-items:center;gap:.5rem;"><i class="fas fa-map-marker-alt" style="color:#c9a84c;width:16px;"></i> <a href="contact_us.html" style="color:rgba(255,255,255,.6);text-decoration:none;" data-i18n="footer.contactUs">مصر – مسار العائلة المقدسة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:rgba(255,255,255,.35);">
+      <p data-i18n="footer.copyright">© 2025 مسار العائلة المقدسة – Holy Family Trail Egypt. جميع الحقوق محفوظة.</p>
+      <p>
+        <a href="privacy.html" style="color:#c9a84c;text-decoration:none;" data-i18n="footer.privacy">سياسة الخصوصية</a> &nbsp;·&nbsp;
+        <a href="terms.html" style="color:#c9a84c;text-decoration:none;" data-i18n="footer.terms">الشروط والأحكام</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى"
+  style="position:fixed;bottom:2rem;left:2rem;width:44px;height:44px;background:linear-gradient(135deg,#c9a84c,#e8c05a);border:none;border-radius:50%;color:#0f2744;font-size:1rem;cursor:pointer;box-shadow:0 4px 15px rgba(201,168,76,.4);z-index:999;display:flex;align-items:center;justify-content:center;">
+  <i class="fas fa-chevron-up"></i>
+</button>
+</body>
+</html>

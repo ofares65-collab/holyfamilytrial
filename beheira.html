@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="beheira.title">البحيرة – وادي النطرون – مسار العائلة المقدسة | Holy Family Trail Egypt</title>
+  <meta name="description" content="" data-i18n="beheira.description" />
+  <meta name="keywords" content="Holy Family Trail, البحيرة – وادي النطرون, Egypt pilgrimage, مسار العائلة المقدسة, وادي النطرون, البحيرة, دير الأنبا بيشوي, دير السريان, Wadi Natrun monasteries, Beheira Holy Family, Coptic heritage, sacred sites Egypt" />
+  <link rel="canonical" href="https://holyfamilytrail.netlify.app/beheira.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://holyfamilytrail.netlify.app/beheira.html" />
+  <meta property="og:title" content="" data-i18n="beheira.ogTitle" />
+  <meta property="og:description" content="" data-i18n="beheira.description" />
+  <meta property="og:image" content="https://holyfamilytrail.netlify.app/images/beheira/panorama_7BB09C52_69E7_39C8_41D9_45EA629B8F4B_hd_t.jpg" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TouristDestination",
+        "name": "البحيرة – وادي النطرون – مسار العائلة المقدسة",
+        "description": "اكتشف وادي النطرون في البحيرة – مهد الرهبنة المسيحية في العالم وإحدى محطات مسار العائلة المقدسة في مصر. Wadi Natrun monasteries on Holy Family Trail Egypt.",
+        "url": "https://holyfamilytrail.netlify.app/beheira.html",
+        "geo": {"@type":"GeoCoordinates","latitude":30.34,"longitude":30.29},
+        "touristType": ["Pilgrims","Heritage travelers","Religious tourists"],
+        "isPartOf": {"@type":"TouristTrip","name":"Holy Family Trail Egypt","url":"https://holyfamilytrail.netlify.app"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://holyfamilytrail.netlify.app"},
+          {"@type":"ListItem","position":2,"name":"الوجهات"},
+          {"@type":"ListItem","position":3,"name":"البحيرة – وادي النطرون","item":"https://holyfamilytrail.netlify.app/beheira.html"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <style>
+    :root {
+      --celestial: #1a3a5c;
+      --celestial-mid: #2a5298;
+      --celestial-light: #4a80c4;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --gold-pale: #fdf6e3;
+      --ivory: #faf8f3;
+      --ink: #1c1a16;
+      --warm-gray: #6b6560;
+      --parchment: #f5efe0;
+      --accent-rose: #8b3a52;
+      --accent-sand: #c4a882;
+      --shadow-gold: rgba(201,168,76,0.25);
+      --shadow-deep: rgba(26,58,92,0.15);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Tajawal', sans-serif; background: var(--ivory); color: var(--ink); direction: rtl; overflow-x: hidden; }
+
+    /* RTL/LTR Support */
+    body.ltr-layout {
+      direction: ltr;
+      text-align: left;
+    }
+    
+    body.ltr-layout .dropdown-menu {
+      right: auto;
+      left: 0;
+    }
+    
+    body.ltr-layout .about-quote::before {
+      content: '"';
+    }
+    
+    body.ltr-layout .dest-arrow i {
+      transform: rotate(180deg);
+    }
+    
+    body.ltr-layout .site-extra-inner {
+      border-right: none;
+      border-left: 3px solid var(--gold);
+    }
+
+    /* ── HEADER ── */
+    .header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(26,58,92,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.3); transition: all 0.3s; }
+    .header.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+    .header-container { max-width: 1400px; margin: auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo-wrap { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .logo-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--celestial); flex-shrink: 0; }
+    .logo-text { color: #fff; }
+    .logo-text strong { display: block; font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .logo-text span { display: block; font-size: 0.7rem; color: var(--gold-light); letter-spacing: 0.05em; }
+    .nav-menu { display: flex; list-style: none; gap: 0.25rem; align-items: center; }
+    .nav-link { color: rgba(255,255,255,0.88); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 0.5rem 0.9rem; border-radius: 6px; transition: all 0.25s; }
+    .nav-link:hover, .nav-link.active { color: var(--gold-light); background: rgba(201,168,76,0.12); }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: var(--celestial); border: 1px solid rgba(201,168,76,0.25); border-radius: 10px; min-width: 220px; padding: 0.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.3); list-style: none; z-index: 200; }
+    .dropdown:hover .dropdown-menu { display: block; animation: dropIn 0.2s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .dropdown-menu li a { display: block; color: rgba(255,255,255,0.85); text-decoration: none; padding: 0.6rem 0.9rem; border-radius: 6px; font-size: 0.88rem; transition: all 0.2s; }
+    .dropdown-menu li a:hover, .dropdown-menu li a.active { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+    .lang-select { background: rgba(255,255,255,0.08); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light); padding: 0.4rem 0.7rem; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-family: 'Tajawal', sans-serif; }
+    .mobile-toggle { display: none; background: none; border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer; font-size: 1.1rem; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { background: var(--parchment); border-bottom: 1px solid rgba(201,168,76,0.15); padding: 0.75rem 0; margin-top: 72px; }
+    .breadcrumb .container { max-width: 1200px; margin: auto; padding: 0 2rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--warm-gray); flex-wrap: wrap; }
+    .breadcrumb a { color: var(--celestial-mid); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb .sep { color: var(--accent-sand); }
+    .breadcrumb .current { color: var(--celestial); font-weight: 600; }
+
+    /* ── HERO ── */
+    .page-hero { position: relative; height: 70vh; min-height: 480px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-attachment: fixed; transition: transform 6s ease; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(10,22,40,0.82) 0%, rgba(26,58,92,0.65) 50%, rgba(10,22,40,0.75) 100%); }
+    .page-hero-content { position: relative; z-index: 5; text-align: center; padding: 2rem; max-width: 800px; }
+    .hero-stop-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; animation: fadeUp 0.7s ease 0.2s both; }
+    .page-hero h1 { font-family: 'Amiri', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); color: #fff; line-height: 1.3; margin-bottom: 1rem; animation: fadeUp 0.7s ease 0.35s both; }
+    .page-hero h1 em { display: block; color: var(--gold-light); font-style: normal; font-size: 0.55em; letter-spacing: 0.12em; margin-top: 0.25rem; }
+    .page-hero-desc { font-size: 1.05rem; color: rgba(255,255,255,0.78); max-width: 560px; margin: 0 auto 2rem; line-height: 1.8; animation: fadeUp 0.7s ease 0.5s both; }
+    .hero-quick-links { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.65s both; }
+    .hero-quick-link { background: rgba(255,255,255,0.1); border: 1px solid rgba(201,168,76,0.35); color: var(--gold-light); padding: 0.5rem 1.1rem; border-radius: 50px; font-size: 0.85rem; text-decoration: none; transition: all 0.25s; }
+    .hero-quick-link:hover { background: var(--gold); color: var(--celestial); border-color: var(--gold); }
+    .hero-scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.5); font-size: 0.78rem; text-align: center; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-6px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── SECTIONS BASE ── */
+    .section { padding: 5rem 1.5rem; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 3.5vw, 2.5rem); color: var(--celestial); line-height: 1.3; margin-bottom: 1rem; }
+    .section-sub { font-size: 1rem; color: var(--warm-gray); max-width: 620px; line-height: 1.8; }
+    .ornament { display: flex; align-items: center; gap: 1rem; justify-content: center; margin: 1.5rem 0; }
+    .ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+    .ornament span { color: var(--gold); font-size: 1.2rem; }
+
+    /* ── ABOUT GRID ── */
+    .about-section { background: var(--parchment); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--warm-gray); line-height: 1.9; margin-bottom: 1.2rem; font-size: 1rem; }
+    .about-map-frame { border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px var(--shadow-deep); border: 3px solid rgba(201,168,76,0.3); }
+    #page-map { height: 380px; }
+    .about-float-card { position: absolute; bottom: -20px; left: -20px; background: var(--celestial); color: #fff; border-radius: 12px; padding: 1rem 1.4rem; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border: 1px solid rgba(201,168,76,0.3); }
+    .about-float-card strong { display: block; font-size: 2rem; color: var(--gold-light); font-family: 'Amiri', serif; }
+    .about-float-card span { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+    .about-visual { position: relative; }
+    .about-quote { background: var(--celestial); color: #fff; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; border-right: 4px solid var(--gold); font-style: italic; font-size: 0.95rem; line-height: 1.7; }
+    .about-quote::before { content: '«'; color: var(--gold-light); font-size: 1.5rem; font-family: 'Amiri', serif; }
+
+    /* ── SITES GRID ── */
+    .sites-section { background: var(--ivory); }
+    .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .site-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px var(--shadow-deep); border: 1px solid rgba(201,168,76,0.12); transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    .site-card:hover { transform: translateY(-8px); box-shadow: 0 16px 50px var(--shadow-deep); border-color: rgba(201,168,76,0.4); }
+    .site-img { width: 100%; height: 200px; object-fit: cover; loading: lazy; }
+    .site-img-placeholder { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+    .site-body { padding: 1.25rem 1.4rem; }
+    .site-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.4rem; }
+    .site-name { font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--celestial); margin-bottom: 0.5rem; }
+    .site-desc { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.65; margin-bottom: 1rem; }
+    /* Expandable details */
+    .site-details-toggle { background: none; border: 1.5px solid var(--celestial-mid); color: var(--celestial-mid); padding: 0.45rem 1rem; border-radius: 50px; font-size: 0.82rem; cursor: pointer; font-family: 'Tajawal', sans-serif; transition: all 0.25s; display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.75rem; }
+    .site-details-toggle:hover { background: var(--celestial-mid); color: #fff; }
+    .site-details-toggle.open { background: var(--celestial); color: var(--gold-light); border-color: var(--celestial); }
+    .site-extra { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+    .site-extra.open { max-height: 300px; }
+    .site-extra-inner { background: var(--parchment); border-radius: 8px; padding: 0.9rem; font-size: 0.85rem; color: var(--warm-gray); line-height: 1.7; border-right: 3px solid var(--gold); }
+    .site-share { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .share-btn { width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #fff; text-decoration: none; transition: all 0.2s; }
+    .share-fb { background: #1877f2; } .share-tw { background: #1da1f2; } .share-wa { background: #25d366; }
+    .share-btn:hover { transform: scale(1.12); }
+
+    /* ── ACTIVITIES ── */
+    .activities-section { background: var(--parchment); }
+    .activities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .activity-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 15px var(--shadow-deep); border: 1px solid rgba(201,168,76,0.1); transition: all 0.3s; }
+    .activity-card:hover { transform: translateY(-5px); }
+    .activity-img { width: 100%; height: 170px; object-fit: cover; }
+    .activity-img-placeholder { width: 100%; height: 170px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .activity-body { padding: 1.1rem 1.3rem; }
+    .activity-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; display: block; }
+    .activity-name { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--celestial); margin-bottom: 0.4rem; }
+    .activity-desc { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.6; }
+
+    /* ── GALLERY ── */
+    .gallery-section { background: var(--celestial); padding: 5rem 0; }
+    .gallery-section .section-title { color: #fff; }
+    .gallery-section .section-sub { color: rgba(255,255,255,0.6); }
+    .gallery-masonry { columns: 4; gap: 1rem; margin-top: 2.5rem; padding: 0 1.5rem; }
+    .gallery-item { break-inside: avoid; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-img { width: 100%; height: auto; display: block; loading: lazy; transition: transform 0.5s; }
+    .gallery-item:hover .gallery-img { transform: scale(1.04); }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(26,58,92,0.75); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: 0.35s; padding: 1rem; }
+    .gallery-overlay-icon { color: var(--gold-light); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .gallery-caption { color: rgba(255,255,255,0.9); font-size: 0.82rem; text-align: center; line-height: 1.4; }
+    .ai-alt-badge { position: absolute; top: 8px; right: 8px; background: rgba(201,168,76,0.9); color: var(--celestial); font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 50px; letter-spacing: 0.05em; }
+
+    /* ── AI STORY BOX ── */
+    .ai-story-section { background: var(--ivory); }
+    .ai-story-box { background: var(--parchment); border: 1px solid rgba(201,168,76,0.25); border-radius: 16px; padding: 2rem; }
+    .ai-story-box h3 { font-family: 'Amiri', serif; color: var(--celestial); font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .ai-story-box p { color: var(--warm-gray); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .story-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.9rem; align-items: start; }
+    .story-input { background: #fff; border: 1.5px solid #ddd; border-radius: 8px; color: var(--ink); padding: 0.7rem 1rem; font-family: 'Tajawal', sans-serif; font-size: 0.9rem; width: 100%; transition: border-color 0.2s; }
+    .story-input:focus { outline: none; border-color: var(--gold); }
+    .story-input-full { grid-column: 1 / -1; }
+    .btn-generate { background: linear-gradient(135deg, var(--gold), #e8c05a); color: var(--celestial); border: none; padding: 0.7rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.88rem; transition: all 0.3s; white-space: nowrap; display: flex; align-items: center; gap: 0.5rem; }
+    .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,0.35); }
+    .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .ai-output { background: #fff; border: 1px solid rgba(201,168,76,0.3); border-right: 4px solid var(--gold); border-radius: 10px; padding: 1.1rem; margin-top: 1rem; font-size: 0.95rem; line-height: 1.8; color: var(--ink); display: none; }
+    .ai-output.visible { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .share-actions { display: flex; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; display: none; }
+
+    /* ── JOURNEY NAVIGATOR ── */
+    .journey-nav { background: var(--celestial); padding: 3rem 1.5rem; }
+    .journey-nav-inner { max-width: 1000px; margin: auto; }
+    .journey-nav h3 { font-family: 'Amiri', serif; color: var(--gold-light); font-size: 1.3rem; text-align: center; margin-bottom: 2rem; }
+    .journey-stops { display: flex; align-items: center; gap: 0; overflow-x: auto; padding-bottom: 0.5rem; }
+    .journey-stop { display: flex; align-items: center; flex: 1; min-width: 120px; }
+    .journey-stop-btn { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(201,168,76,0.25); color: rgba(255,255,255,0.7); padding: 0.65rem 0.75rem; border-radius: 10px; text-decoration: none; font-size: 0.82rem; text-align: center; transition: all 0.25s; display: block; white-space: nowrap; width: 100%; }
+    .journey-stop-btn:hover { background: rgba(201,168,76,0.15); color: var(--gold-light); border-color: rgba(201,168,76,0.5); }
+    .journey-stop-btn.current { background: var(--gold); color: var(--celestial); border-color: var(--gold); font-weight: 700; }
+    .journey-stop-btn small { display: block; font-size: 0.68rem; opacity: 0.75; margin-top: 2px; }
+    .stop-arrow { color: rgba(201,168,76,0.4); font-size: 1rem; padding: 0 0.3rem; flex-shrink: 0; }
+
+    /* ── CTA ── */
+    .cta-section { background: linear-gradient(135deg, var(--celestial) 0%, #0d1f3d 100%); text-align: center; padding: 5rem 1.5rem; position: relative; overflow: hidden; }
+    .cta-section h2 { font-family: 'Amiri', serif; font-size: clamp(1.7rem,4vw,2.6rem); color: #fff; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.7); font-size: 1rem; max-width: 500px; margin: 0 auto 2rem; line-height: 1.8; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), #e8c05a); color: var(--celestial); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.3s; box-shadow: 0 8px 25px rgba(201,168,76,0.35); display: inline-flex; align-items: center; gap: 0.6rem; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(201,168,76,0.5); }
+    .btn-outline-light { background: transparent; color: #fff; padding: 0.82rem 1.8rem; border-radius: 50px; border: 1.5px solid rgba(255,255,255,0.35); font-size: 0.95rem; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.6rem; }
+    .btn-outline-light:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    .footer { background: #0a1628; color: rgba(255,255,255,0.7); padding: 4rem 1.5rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .footer-brand strong { display: block; font-family: 'Amiri', serif; font-size: 1.3rem; color: #fff; margin-bottom: 0.25rem; }
+    .footer-brand em { display: block; color: var(--gold-light); font-size: 0.8rem; margin-bottom: 1rem; font-style: normal; letter-spacing: 0.08em; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .social-links { display: flex; gap: 0.6rem; }
+    .social-link { width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); transition: all 0.25s; text-decoration: none; font-size: 0.9rem; }
+    .social-link:hover { background: var(--gold); border-color: var(--gold); color: var(--celestial); }
+    .footer-col h4 { color: var(--gold-light); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── UTILITIES ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .scroll-progress { position: fixed; top: 72px; left: 0; right: 0; height: 3px; background: rgba(201,168,76,0.15); z-index: 999; }
+    .scroll-progress-bar { height: 100%; background: linear-gradient(to left, var(--gold), var(--gold-light)); width: 0%; transition: width 0.1s; }
+    .back-top { position: fixed; bottom: 2rem; left: 2rem; width: 46px; height: 46px; background: var(--gold); color: var(--celestial); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 16px rgba(201,168,76,0.4); border: none; font-size: 1rem; opacity: 0; transform: translateY(20px); transition: all 0.3s; z-index: 500; }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .toast { position: fixed; top: 90px; right: 1.5rem; background: var(--celestial); color: #fff; border: 1px solid rgba(201,168,76,0.3); border-right: 4px solid var(--gold); border-radius: 10px; padding: 0.85rem 1.2rem; font-size: 0.9rem; z-index: 9999; display: flex; align-items: center; gap: 0.6rem; box-shadow: 0 8px 25px rgba(0,0,0,0.25); transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .toast.show { transform: translateX(0); }
+    .ai-loading::after { content: ''; width: 14px; height: 14px; border: 2px solid rgba(201,168,76,0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){ .about-grid{grid-template-columns:1fr;gap:2.5rem;} .gallery-masonry{columns:3;} .footer-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:768px){ .nav-menu{display:none;position:fixed;top:72px;inset-inline:0;background:var(--celestial);padding:1rem;flex-direction:column;border-top:1px solid rgba(201,168,76,0.2);} .nav-menu.open{display:flex;} .dropdown-menu{position:static;display:none;background:rgba(255,255,255,0.06);border:none;box-shadow:none;} .dropdown.open .dropdown-menu{display:block;} .mobile-toggle{display:flex;align-items:center;} .story-form{grid-template-columns:1fr;} .gallery-masonry{columns:2;} .footer-grid{grid-template-columns:1fr;} .journey-stops{gap:0.25rem;} }
+    @media(max-width:480px){ .gallery-masonry{columns:1;} .cta-btns{flex-direction:column;align-items:center;} }
+    @media print { .header,.hero-quick-links,.journey-nav,.cta-section,.footer,.back-top,.scroll-progress,.ai-story-section{display:none!important;} .page-hero{min-height:auto;} }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress"><div class="scroll-progress-bar" id="progressBar"></div></div>
+
+<header class="header" id="header">
+  <div class="header-container">
+    <a href="index.html" class="logo-wrap" aria-label="Holy Family Trail – الرئيسية">
+  <img src="images/logo/logo192.png" alt="Holy Family Trail Logo" style="height: 50px; width: auto;">
+  <div class="logo-text">
+    <strong data-i18n="site.name">مسار العائلة المقدسة</strong>
+    <span data-i18n="site.fullName">Holy Family Trail · Egypt</span>
+  </div>
+</a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة"><i class="fas fa-bars"></i></button>
+    
+    <nav aria-label="القائمة الرئيسية">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a></li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle active"><span data-i18n="nav.destinations">الوجهات</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="sharqia.html" class="" data-i18n="nav.sharqia">الشرقية والدلتا</a></li>
+            <li><a href="beheira.html" class="active" data-i18n="nav.beheira">البحيرة – وادي النطرون</a></li>
+            <li><a href="cairo.html" class="" data-i18n="nav.cairo">القاهرة</a></li>
+            <li><a href="minya.html" class="" data-i18n="nav.minya">المنيا</a></li>
+            <li><a href="asyut.html" class="" data-i18n="nav.asyut">أسيوط</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle"><span data-i18n="nav.activities">الأنشطة</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="religious_visits.html" data-i18n="nav.religiousVisits">الحج الروحي</a></li>
+            <li><a href="heritage.html" data-i18n="nav.heritage">استكشاف التراث</a></li>
+            <li><a href="nature.html" data-i18n="nav.nature">الطبيعة والهدوء</a></li>
+            <li><a href="coptic_culture.html" data-i18n="nav.copticCulture">الثقافة القبطية</a></li>
+            <li><a href="local_cuisine.html" data-i18n="nav.localCuisine">المأكولات المحلية</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle"><span data-i18n="nav.plan">خطط &amp; احجز</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="trip-planner.html"><i class="fas fa-route" style="margin-left:0.4rem;color:var(--gold);"></i> <span data-i18n="nav.tripPlanner">مخطط رحلتك</span></a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check" style="margin-left:0.4rem;color:var(--gold);"></i> <span data-i18n="nav.booking">حجز البرامج السياحية</span></a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="index.html#blog" class="nav-link" data-i18n="nav.blog">المدونة</a></li>
+      </ul>
+    </nav>
+     <select class="lang-select" aria-label="اختر اللغة">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="es">Español</option>
+                <option value="pl">Polski</option>
+                <option value="ru">Русский</option>
+                <option value="pt">Português</option>
+                <option value="ko">한국어</option>
+                <option value="zh">中文</option>
+            </select>
+
+  </div>
+</header>
+
+<nav class="breadcrumb" aria-label="مسار التنقل">
+  <div class="container">
+    <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav.home">الرئيسية</span></a>
+    <span class="sep">›</span>
+    <a href="index.html#destinations"><span data-i18n="nav.destinations">الوجهات</span></a>
+    <span class="sep">›</span>
+    <span class="current" data-i18n="nav.beheira">البحيرة – وادي النطرون</span>
+  </div>
+</nav>
+
+<main>
+  <!-- ═══ HERO ═══ -->
+  <section class="page-hero" aria-labelledby="page-h1">
+    <div class="page-hero-bg" style="background-image: url('images/beheira/panorama_7BB09C52_69E7_39C8_41D9_45EA629B8F4B_hd_t.jpg');" aria-hidden="true"></div>
+    <div class="page-hero-overlay" aria-hidden="true"></div>
+    <div class="page-hero-content">
+      <div class="hero-stop-badge">
+        <i class="fas fa-map-marker-alt"></i>
+        <span data-i18n="beheira.hero.badge">المحطة الثانية من مسار العائلة المقدسة</span>
+      </div>
+      <h1 id="page-h1">
+        <span data-i18n="nav.beheira">البحيرة – وادي النطرون</span>
+        <em data-i18n="beheira.hero.subtitle">Beheira – Wadi Natrun</em>
+      </h1>
+      <p class="page-hero-desc" data-i18n="beheira.hero.desc">وادي النطرون — واحة روحية في قلب الصحراء المصرية، حيث وطأت أقدام العائلة المقدسة هذه الأرض المباركة فأصبحت مهداً للرهبنة المسيحية في العالم.</p>
+      <div class="hero-quick-links">
+        <a href="#sites" class="hero-quick-link"><i class="fas fa-church"></i> <span data-i18n="beheira.quick.sites">المواقع المقدسة</span></a>
+        <a href="#gallery" class="hero-quick-link"><i class="fas fa-images"></i> <span data-i18n="beheira.quick.gallery">معرض الصور</span></a>
+        <a href="#story" class="hero-quick-link"><i class="fas fa-feather-alt"></i> <span data-i18n="beheira.quick.story">شاركنا تجربتك</span></a>
+        <a href="trip-planner.html" class="hero-quick-link"><i class="fas fa-route"></i> <span data-i18n="beheira.quick.planner">مخطط رحلتك</span></a>
+        <a href="booking.html" class="hero-quick-link"><i class="fas fa-calendar-check"></i> <span data-i18n="beheira.quick.booking">احجز رحلتك</span></a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <i class="fas fa-chevron-down"></i><br/><span data-i18n="beheira.hero.scroll">اكتشف المزيد</span>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT + MAP ═══ -->
+  <section class="about-section section" id="about" aria-labelledby="about-h2">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <span class="section-label" data-i18n="beheira.about.label">✦ مهد الرهبنة المسيحية</span>
+          <h2 class="section-title" id="about-h2" data-i18n="beheira.about.title">وادي النطرون.. واحة الروحانية في الصحراء</h2>
+          <div class="about-quote" data-i18n="beheira.about.quote">«في رحلتهم عبر شمال مصر، حلَّت العائلة المقدسة بوادي النطرون، تلك البقعة التي أصبحت لاحقاً مركزاً للرهبنة المسيحية في العالم»</div>
+          <br/>
+          <p data-i18n="beheira.about.p1">في رحلتهم عبر شمال مصر، مرَّت العائلة المقدسة بوادي النطرون، تلك البقعة المباركة في قلب الصحراء الغربية. وقد أصبح هذا الوادي لاحقاً مركزاً مشعاً للرهبنة المسيحية في العالم أجمع.</p>
+          <p data-i18n="beheira.about.p2">يضمّ وادي النطرون أربعة أديرة عريقة لا تزال حيَّة حتى اليوم: دير الأنبا بيشوي، دير السريان، دير البراموس، ودير الأنبا مقار — كل منها ينبض بتاريخ يمتد لأكثر من ستة عشر قرناً.</p>
+          <p data-i18n="beheira.about.p3">يستقطب الوادي حجاجاً وباحثين من شتى أنحاء العالم، ممن يسعون إلى اكتشاف سر الصمت الرهباني والتأمل في عمق الروحانية القبطية الأصيلة.</p>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-map-frame">
+            <div id="page-map" role="application" aria-label="خريطة مواقع البحيرة – وادي النطرون على مسار العائلة المقدسة"></div>
+          </div>
+          <div class="about-float-card">
+            <strong>٤</strong>
+            <span><span data-i18n="beheira.about.floatCard">موقع مقدس في البحيرة – وادي النطرون</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SITES ═══ -->
+  <section class="sites-section section" id="sites" aria-labelledby="sites-h2">
+    <div class="container">
+      <div class="reveal" style="text-align:center; margin-bottom:0.5rem;">
+        <span class="section-label" data-i18n="beheira.sites.label">✦ المواقع المقدسة</span>
+        <h2 class="section-title" id="sites-h2" data-i18n="beheira.sites.title">المحطات الرئيسية في البحيرة – وادي النطرون</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="beheira.sites.subtitle">كل موقع يحمل إرثًا روحيًا فريدًا يمتد لألفي عام على مسار العائلة المقدسة في مصر</p>
+      </div>
+      <div class="sites-grid">
+        
+      <article class="site-card reveal" aria-label="دير الأنبا بيشوي">
+        <img src="images/beheira/وادى النطرون - دير الأنبا بيشوي 1.jpg" alt="" data-i18n-alt="beheira.sites.anbaBishoy.alt" class="site-img" loading="lazy" />
+        <div class="site-body">
+          <span class="site-tag" data-i18n="beheira.sites.anbaBishoy.tag">أكبر أديرة وادي النطرون</span>
+          <h3 class="site-name" data-i18n="beheira.sites.anbaBishoy.name">دير الأنبا بيشوي</h3>
+          <p class="site-desc" data-i18n="beheira.sites.anbaBishoy.desc">يُعدّ دير الأنبا بيشوي من أهم وأكبر الأديرة في وادي النطرون، ويحتضن رفات القديس بيشوي في تابوت مقدس.</p>
+          
+            <button class="site-details-toggle" data-target="det-beheira-0" aria-expanded="false">
+              <i class="fas fa-chevron-down"></i> <span data-i18n="beheira.sites.anbaBishoy.toggle">تاريخ الدير وأهميته</span>
+            </button>
+            <div class="site-extra" id="det-beheira-0" aria-hidden="true">
+              <div class="site-extra-inner" data-i18n="beheira.sites.anbaBishoy.extra">أُسِّس الدير في القرن الرابع الميلادي على يد الأنبا بيشوي. يتميز بجمال معماريته وكنائسه الأثرية، ويُقيم فيه عدد كبير من الرهبان حتى اليوم. يستضيف الدير لقاءات مسكونية دولية.</div>
+            </div>
+          <div class="site-share" aria-label="مشاركة">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-fb" aria-label="مشاركة على فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/intent/tweet?text=دير الأنبا بيشوي+على+مسار+العائلة+المقدسة+في+مصر+%23HolyFamilyTrail&url=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-tw" aria-label="مشاركة على تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/?text=دير الأنبا بيشوي+على+مسار+العائلة+المقدسة+في+مصر+https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-wa" aria-label="مشاركة على واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card reveal" aria-label="دير السريان">
+        <img src="images/beheira/السريان3.png" alt="" data-i18n-alt="beheira.sites.syrian.alt" class="site-img" loading="lazy" />
+        <div class="site-body">
+          <span class="site-tag" data-i18n="beheira.sites.syrian.tag">مخطوطات نادرة وتراث فريد</span>
+          <h3 class="site-name" data-i18n="beheira.sites.syrian.name">دير السريان</h3>
+          <p class="site-desc" data-i18n="beheira.sites.syrian.desc">يتميز دير السريان بمخطوطاته النادرة الثمينة وشجرة السريان التاريخية الشهيرة وآثاره القبطية الفريدة.</p>
+          
+            <button class="site-details-toggle" data-target="det-beheira-1" aria-expanded="false">
+              <i class="fas fa-chevron-down"></i> <span data-i18n="beheira.sites.syrian.toggle">المخطوطات والتراث</span>
+            </button>
+            <div class="site-extra" id="det-beheira-1" aria-hidden="true">
+              <div class="site-extra-inner" data-i18n="beheira.sites.syrian.extra">يحتفظ الدير بمجموعة من أغنى المخطوطات القبطية والسريانية في العالم. تضم مكتبته مئات المخطوطات النادرة التي تُعدّ كنزاً للتراث الإنساني.</div>
+            </div>
+          <div class="site-share" aria-label="مشاركة">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-fb" aria-label="مشاركة على فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/intent/tweet?text=دير السريان+على+مسار+العائلة+المقدسة+في+مصر+%23HolyFamilyTrail&url=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-tw" aria-label="مشاركة على تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/?text=دير السريان+على+مسار+العائلة+المقدسة+في+مصر+https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-wa" aria-label="مشاركة على واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card reveal" aria-label="دير البراموس">
+        <img src="images/beheira/دير البراموس٤.jpg" alt="" data-i18n-alt="beheira.sites.paramus.alt" class="site-img" loading="lazy" />
+        <div class="site-body">
+          <span class="site-tag" data-i18n="beheira.sites.paramus.tag">أقدم الأديرة</span>
+          <h3 class="site-name" data-i18n="beheira.sites.paramus.name">دير البراموس</h3>
+          <p class="site-desc" data-i18n="beheira.sites.paramus.desc">يُعدّ دير البراموس من أقدم الأديرة في المنطقة، وهو مرتبط بالقديس مكاريوس الكبير أحد آباء الصحراء.</p>
+          
+            <button class="site-details-toggle" data-target="det-beheira-2" aria-expanded="false">
+              <i class="fas fa-chevron-down"></i> <span data-i18n="beheira.sites.paramus.toggle">القصة التاريخية</span>
+            </button>
+            <div class="site-extra" id="det-beheira-2" aria-hidden="true">
+              <div class="site-extra-inner" data-i18n="beheira.sites.paramus.extra">يرتبط الدير بالقديسَين مكسيموس وتومادوس أبناء الإمبراطور فالنتينيان. يتميز بصرحه الروحي وهدوئه الصحراوي الخاص.</div>
+            </div>
+          <div class="site-share" aria-label="مشاركة">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-fb" aria-label="مشاركة على فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/intent/tweet?text=دير البراموس+على+مسار+العائلة+المقدسة+في+مصر+%23HolyFamilyTrail&url=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-tw" aria-label="مشاركة على تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/?text=دير البراموس+على+مسار+العائلة+المقدسة+في+مصر+https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-wa" aria-label="مشاركة على واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card reveal" aria-label="دير الأنبا مقار">
+        <img src="images/beheira/album_E56D18C1_FDB5_3702_41CC_E4593EDE3E86_0.jpg" alt="" data-i18n-alt="beheira.sites.macarius.alt" class="site-img" loading="lazy" />
+        <div class="site-body">
+          <span class="site-tag" data-i18n="beheira.sites.macarius.tag">رهبنة واسعة الأثر</span>
+          <h3 class="site-name" data-i18n="beheira.sites.macarius.name">دير الأنبا مقار</h3>
+          <p class="site-desc" data-i18n="beheira.sites.macarius.desc">يُعدّ دير الأنبا مقار من أهم مراكز الرهبنة في مصر، ويضم رفات القديس مكاريوس الكبير وعدد من الرهبان القديسين.</p>
+          
+            <button class="site-details-toggle" data-target="det-beheira-3" aria-expanded="false">
+              <i class="fas fa-chevron-down"></i> <span data-i18n="beheira.sites.macarius.toggle">القديس مكاريوس والرهبنة</span>
+            </button>
+            <div class="site-extra" id="det-beheira-3" aria-hidden="true">
+              <div class="site-extra-inner" data-i18n="beheira.sites.macarius.extra">يُعدّ القديس مكاريوس مؤسس الرهبنة المصرية. الدير نشط للغاية في النشر الديني والخدمة المجتمعية، وله فروع في عدة دول.</div>
+            </div>
+          <div class="site-share" aria-label="مشاركة">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-fb" aria-label="مشاركة على فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/intent/tweet?text=دير الأنبا مقار+على+مسار+العائلة+المقدسة+في+مصر+%23HolyFamilyTrail&url=https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-tw" aria-label="مشاركة على تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/?text=دير الأنبا مقار+على+مسار+العائلة+المقدسة+في+مصر+https://holyfamilytrail.netlify.app/beheira.html" target="_blank" rel="noopener noreferrer" class="share-btn share-wa" aria-label="مشاركة على واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ACTIVITIES ═══ -->
+  <section class="activities-section section" id="activities" aria-labelledby="acts-h2">
+    <div class="container">
+
+      <div class="reveal" style="text-align:center; margin-bottom:0.5rem;">
+
+        <span class="section-label" data-i18n="beheira.activities.label">✦ أنشطة روحية وتراثية</span>
+        <h2 class="section-title" id="acts-h2" data-i18n="beheira.activities.title">أنشطة في البحيرة – وادي النطرون</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="beheira.activities.subtitle">تجارب فريدة تجمع بين الروحانية والتراث والطبيعة</p>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card reveal">
+
+          <img src="images/beheira/طاحونة غلال - دير الانبا بيشوى.png" alt="" data-i18n-alt="beheira.activities.pilgrimage.alt" class="activity-img" loading="lazy" />
+          <div class="activity-body">
+            <span class="activity-tag" data-i18n="beheira.activities.pilgrimage.tag">روحانية · Pilgrimage</span>
+            <h3 class="activity-name" data-i18n="beheira.activities.pilgrimage.name">الحج وزيارة الأديرة</h3>
+            <p class="activity-desc" data-i18n="beheira.activities.pilgrimage.desc">زُر الأديرة الأربعة العريقة واستمتع بأجواء الصلاة والتأمل في أعماق الصحراء الغربية.</p>
+<a href="religious_visits.html" data-i18n="nav.religiousVisits">الحج الروحي</a>
+          </div>
+        </div>
+        <div class="activity-card reveal">
+          <div class="activity-img-placeholder" style="background:linear-gradient(135deg,#1a3a5c,#2a5298)">📚</div>
+          <div class="activity-body">
+            <span class="activity-tag" data-i18n="beheira.activities.heritage.tag">تراث · Heritage</span>
+            <h3 class="activity-name" data-i18n="beheira.activities.heritage.name">التعرف على تاريخ الرهبنة</h3>
+            <p class="activity-desc" data-i18n="beheira.activities.heritage.desc">اكتشف كيف أثَّرت رهبنة آباء الصحراء المصرية على الرهبنة المسيحية في أوروبا والعالم أجمع.</p>
+          </div>
+        </div>
+        <div class="activity-card reveal">
+          <img src="images/nature/Naba'_El-Hamra_Lake-1.jpg" alt="" data-i18n-alt="beheira.activities.nature.alt" class="activity-img" loading="lazy" />
+          <div class="activity-body">
+            <span class="activity-tag" data-i18n="beheira.activities.nature.tag">طبيعة · Nature</span>
+            <h3 class="activity-name" data-i18n="beheira.activities.nature.name">التأمل في هدوء الصحراء</h3>
+            <p class="activity-desc" data-i18n="beheira.activities.nature.desc">استمتع بصمت الصحراء الغربية وهدوئها الروحي في محيط الأديرة العريقة — تجربة تأمل لا تُنسى.</p>
+          </div>
+        </div>
+        <div class="activity-card reveal">
+          <div class="activity-img-placeholder" style="background:linear-gradient(135deg,#c9a84c,#8b6020)">🍞</div>
+          <div class="activity-body">
+            <span class="activity-tag" data-i18n="beheira.activities.cuisine.tag">مأكولات · Cuisine</span>
+            <h3 class="activity-name" data-i18n="beheira.activities.cuisine.name">تذوق خبز الرهبان</h3>
+            <p class="activity-desc" data-i18n="beheira.activities.cuisine.desc">جرّب خبز الرهبان التقليدي ومنتجات الأديرة اليدوية التي يصنعها الرهبان وفق وصفات موروثة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══ -->
+  <section class="gallery-section section" id="gallery" aria-labelledby="gal-h2">
+    <div style="text-align:center; padding:0 1.5rem; margin-bottom:1rem;" class="reveal">
+      <span class="section-label" style="color:var(--gold-light);" data-i18n="beheira.gallery.label">✦ معرض الصور</span>
+      <h2 class="section-title" id="gal-h2" data-i18n="beheira.gallery.title">صور من البحيرة – وادي النطرون</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6); margin:0 auto; max-width:560px;" data-i18n="beheira.gallery.subtitle">
+        يُولّد الذكاء الاصطناعي تلقائيًا وصفًا دقيقًا لكل صورة لتعزيز إمكانية الوصول وتحسين محركات البحث
+      </p>
+    </div>
+    <div class="gallery-masonry" role="list" aria-label="معرض صور البحيرة – وادي النطرون">
+      
+        <div class="gallery-item">
+          <img src="images/beheira/طاحونة غلال - دير الانبا بيشوى.png" alt="" data-i18n-alt="beheira.gallery.mill.alt" class="gallery-img" loading="lazy" />
+          <span class="ai-alt-badge">AI·ALT</span>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+            <p class="gallery-caption" data-i18n="beheira.gallery.mill.caption">دير الأنبا بيشوي – الطاحونة الأثرية</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/beheira/السريان3.png" alt="" data-i18n-alt="beheira.gallery.syrian.alt" class="gallery-img" loading="lazy" />
+          <span class="ai-alt-badge">AI·ALT</span>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+            <p class="gallery-caption" data-i18n="beheira.gallery.syrian.caption">دير السريان من الداخل</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/beheira/album_E56D18C1_FDB5_3702_41CC_E4593EDE3E86_0.jpg" alt="" data-i18n-alt="beheira.gallery.manuscripts.alt" class="gallery-img" loading="lazy" />
+          <span class="ai-alt-badge">AI·ALT</span>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+            <p class="gallery-caption" data-i18n="beheira.gallery.manuscripts.caption">مخطوطات نادرة – دير السريان</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/beheira/دير البراموس٤.jpg" alt="" data-i18n-alt="beheira.gallery.paramus.alt" class="gallery-img" loading="lazy" />
+          <span class="ai-alt-badge">AI·ALT</span>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+            <p class="gallery-caption" data-i18n="beheira.gallery.paramus.caption">مدخل دير البراموس</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/beheira/وادى النطرون - دير الأنبا بيشوي 1.jpg" alt="" data-i18n-alt="beheira.gallery.oasis.alt" class="gallery-img" loading="lazy" />
+          <span class="ai-alt-badge">AI·ALT</span>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+            <p class="gallery-caption" data-i18n="beheira.gallery.oasis.caption">واحة وادي النطرون</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/nature/Naba'_El-Hamra_Lake-1.jpg" alt="" data-i18n-alt="beheira.gallery.nature.alt" class="gallery-img" loading="lazy" />
+          <span class="ai-alt-badge">AI·ALT</span>
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+            <p class="gallery-caption" data-i18n="beheira.gallery.nature.caption">منظر طبيعي – وادي النطرون</p>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- ═══ AI STORY ═══ -->
+  <section class="ai-story-section section" id="story" aria-labelledby="story-h2">
+    <div class="container">
+      <div class="reveal" style="text-align:center; margin-bottom:2rem;">
+        <span class="section-label" data-i18n="beheira.story.label">✦ أصوات الحجاج</span>
+        <h2 class="section-title" id="story-h2" data-i18n="beheira.story.title">شاركنا تجربتك الروحية</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="beheira.story.subtitle">أدخل انطباعك وسيُحوّله الذكاء الاصطناعي إلى شهادة روحية جميلة قابلة للمشاركة</p>
+      </div>
+      <div class="ai-story-box reveal">
+        <h3><i class="fas fa-wand-magic-sparkles" style="color:var(--gold);"></i> <span data-i18n="beheira.story.generatorTitle">اكتب تجربتك في البحيرة – وادي النطرون</span></h3>
+        <p data-i18n="beheira.story.generatorDesc">أخبرنا بانطباعك وسيصوغ الذكاء الاصطناعي شهادة روحية ملهمة</p>
+        <div class="story-form">
+          <input type="text" id="sName" class="story-input" data-i18n-placeholder="beheira.story.namePlaceholder" placeholder="اسمك (اختياري)" aria-label="الاسم" />
+          <select id="sSite" class="story-input" aria-label="الموقع">
+            <option value="دير الأنبا بيشوي" data-i18n="beheira.story.site1">دير الأنبا بيشوي</option>
+            <option value="دير السريان" data-i18n="beheira.story.site2">دير السريان</option>
+            <option value="دير البراموس" data-i18n="beheira.story.site3">دير البراموس</option>
+            <option value="دير الأنبا مقار" data-i18n="beheira.story.site4">دير الأنبا مقار</option>
+          </select>
+          <button class="btn-generate" id="genBtn" onclick="generateStory()" aria-label="توليد الشهادة">
+            <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="beheira.story.generateBtn">توليد شهادتي</span>
+          </button>
+        </div>
+        <input type="text" id="sFeeling" class="story-input story-input-full" data-i18n-placeholder="beheira.story.feelingPlaceholder" placeholder="اكتب انطباعك أو أهم ما شعرت به في هذا الموقع..." aria-label="الانطباع" style="margin-top:0.75rem;" />
+        <div id="aiOut" class="ai-output" role="status" aria-live="polite"></div>
+        <div id="shareDiv" class="share-actions" aria-label="مشاركة الشهادة">
+          <button onclick="copyStory()" style="background:var(--parchment);border:1.5px solid var(--gold);color:var(--celestial);padding:.45rem .9rem;border-radius:6px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.83rem;"><i class="fas fa-copy"></i> <span data-i18n="beheira.story.copy">نسخ</span></button>
+          <button onclick="shareWA()" style="background:rgba(37,211,102,.1);border:1.5px solid rgba(37,211,102,.4);color:#25d366;padding:.45rem .9rem;border-radius:6px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.83rem;"><i class="fab fa-whatsapp"></i> <span data-i18n="beheira.story.whatsapp">واتساب</span></button>
+          <button onclick="shareTW()" style="background:rgba(29,161,242,.1);border:1.5px solid rgba(29,161,242,.4);color:#1da1f2;padding:.45rem .9rem;border-radius:6px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.83rem;"><i class="fab fa-twitter"></i> <span data-i18n="beheira.story.twitter">تويتر</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ JOURNEY NAV ═══ -->
+  
+<section class="journey-nav" aria-label="محطات المسار">
+  <div class="journey-nav-inner">
+    <h3><span data-i18n="beheira.journey.title">✟ اكتشف محطات مسار العائلة المقدسة</span></h3>
+    <div class="journey-stops">
+      <div class="journey-stop">
+        <a href="sharqia.html" class="journey-stop-btn ">
+          <i class="fas fa-circle" style="font-size:0.5rem; margin-bottom:3px;"></i>
+          <span data-i18n="nav.sharqia">الشرقية</span><small data-i18n="beheira.journey.stop1">المحطة ١</small>
+        </a>
+      </div>
+      <span class="stop-arrow">‹</span>
+      <div class="journey-stop">
+        <a href="beheira.html" class="journey-stop-btn current">
+          <span data-i18n="nav.beheira">وادي النطرون</span><small data-i18n="beheira.journey.stop2">المحطة ٢</small>
+        </a>
+      </div>
+      <span class="stop-arrow">‹</span>
+      <div class="journey-stop">
+        <a href="cairo.html" class="journey-stop-btn ">
+          <span data-i18n="nav.cairo">القاهرة</span><small data-i18n="beheira.journey.stop3">المحطة ٣</small>
+        </a>
+      </div>
+      <span class="stop-arrow">‹</span>
+      <div class="journey-stop">
+        <a href="minya.html" class="journey-stop-btn ">
+          <span data-i18n="nav.minya">المنيا</span><small data-i18n="beheira.journey.stop4">المحطة ٤</small>
+        </a>
+      </div>
+      <span class="stop-arrow">‹</span>
+      <div class="journey-stop">
+        <a href="asyut.html" class="journey-stop-btn ">
+          <span data-i18n="nav.asyut">أسيوط</span><small data-i18n="beheira.journey.stop5">المحطة ٥</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="cta-section" aria-label="دعوة للتخطيط">
+    <div class="container">
+      <div class="reveal">
+        <div style="font-size:3rem;margin-bottom:1rem;color:var(--gold-light);">✟</div>
+        <h2 data-i18n="beheira.cta.title">هل أنت مستعد لاكتشاف سر الصمت الرهباني في وادي النطرون؟</h2>
+        <p data-i18n="beheira.cta.desc">خطّط رحلتك إلى أديرة وادي النطرون واكتشف موروثاً روحياً استثنائياً في قلب الصحراء الغربية.</p>
+        <div class="cta-btns">
+          <a href="trip-planner.html" class="btn-primary"><i class="fas fa-route"></i> <span data-i18n="beheira.cta.planner">مخطط رحلتك</span></a>
+          <a href="booking.html" class="btn-primary" style="background:linear-gradient(135deg,#2a5298,#1a3a5c);margin-right:0.75rem;"><i class="fas fa-calendar-check"></i> <span data-i18n="beheira.cta.booking">احجز الآن</span></a>
+          <a href="index.html" class="btn-outline-light"><i class="fas fa-arrow-right"></i> <span data-i18n="beheira.cta.back">العودة للرئيسية</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       SYSTEMS BANNER – مخطط الرحلات + نظام الحجز
+       ═══════════════════════════════════════════════════ -->
+  <section class="systems-banner" aria-label="أنظمة التخطيط والحجز" style="background:linear-gradient(135deg,#0f2744 0%,#1a3a5c 50%,#0a1628 100%);padding:4rem 1.5rem;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\'%3E%3Cg fill=\'%23c9a84c\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    <div style="max-width:1100px;margin:0 auto;position:relative;">
+      <div style="text-align:center;margin-bottom:2.5rem;">
+        <div style="display:inline-flex;align-items:center;gap:0.6rem;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:0.4rem 1.1rem;color:#f0d080;font-size:0.82rem;margin-bottom:1rem;">
+          <i class="fas fa-star"></i> <span data-i18n="systems.integratedTools">أدوات سياحية متكاملة</span>
+        </div>
+        <h2 style="font-family:'Amiri',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);color:#fff;margin-bottom:0.5rem;" data-i18n="systems.title">خطّط رحلتك · احجز برنامجك</h2>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.95rem;max-width:520px;margin:0 auto;line-height:1.8;" data-i18n="systems.subtitle">
+          من اختيار المعالم وبناء المسار التلقائي، إلى الحجز الفوري مع أفضل البرامج السياحية الجاهزة
+        </p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:860px;margin:0 auto;">
+
+        <!-- Card 1: Trip Planner -->
+        <a href="trip-planner.html" style="text-decoration:none;display:block;background:rgba(255,255,255,0.06);border:1.5px solid rgba(201,168,76,0.25);border-radius:16px;padding:2rem;transition:all 0.3s;cursor:pointer;" 
+           onmouseover="this.style.background='rgba(201,168,76,0.12)';this.style.borderColor='rgba(201,168,76,0.6)';this.style.transform='translateY(-4px)';" 
+           onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(201,168,76,0.25)';this.style.transform='translateY(0)';">
+          <div style="width:56px;height:56px;background:linear-gradient(135deg,#c9a84c,#f0d080);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#0f2744;margin-bottom:1.25rem;">
+            <i class="fas fa-route"></i>
+          </div>
+          <h3 style="font-family:'Amiri',serif;font-size:1.3rem;color:#fff;margin-bottom:0.5rem;" data-i18n="systems.plannerTitle">مخطط رحلتك</h3>
+          <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;" data-i18n="systems.plannerDesc">
+            اختر معالمك السياحية من 23 موقعاً حقيقياً، وسيبني النظام لك مساراً ذكياً مع خريطة تفاعلية وجدول يومي وتقدير التكاليف تلقائياً.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
+            <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature1">🗺️ خريطة تفاعلية</span>
+            <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature2">📅 جدول يومي</span>
+            <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature3">💰 تقدير التكلفة</span>
+            <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature4">📤 مشاركة PDF</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,#c9a84c,#e8c05a);color:#0f2744;padding:0.65rem 1.4rem;border-radius:50px;font-weight:700;font-size:0.88rem;">
+            <i class="fas fa-arrow-left"></i> <span data-i18n="systems.startPlanning">ابدأ التخطيط</span>
+          </div>
+        </a>
+
+        <!-- Card 2: Booking -->
+        <a href="booking.html" style="text-decoration:none;display:block;background:rgba(255,255,255,0.06);border:1.5px solid rgba(42,82,152,0.4);border-radius:16px;padding:2rem;transition:all 0.3s;cursor:pointer;"
+           onmouseover="this.style.background='rgba(42,82,152,0.15)';this.style.borderColor='rgba(42,82,152,0.8)';this.style.transform='translateY(-4px)';"
+           onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(42,82,152,0.4)';this.style.transform='translateY(0)';">
+          <div style="width:56px;height:56px;background:linear-gradient(135deg,#2a5298,#1a3a5c);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#f0d080;margin-bottom:1.25rem;">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h3 style="font-family:'Amiri',serif;font-size:1.3rem;color:#fff;margin-bottom:0.5rem;" data-i18n="systems.bookingTitle">حجز البرامج السياحية</h3>
+          <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;" data-i18n="systems.bookingDesc">
+            8 برامج سياحية جاهزة من يوم واحد حتى أسبوعين، تشمل القاهرة والأقصر وأسوان والإسكندرية ومسار العائلة المقدسة مع نظام حجز متكامل.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
+            <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature1">🏨 فنادق 3-5 نجوم</span>
+            <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature2">💳 Stripe & PayPal</span>
+            <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature3">⭐ تقييمات العملاء</span>
+            <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature4">📋 لوحة تحكم</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,#2a5298,#1a3a5c);color:#f0d080;padding:0.65rem 1.4rem;border-radius:50px;font-weight:700;font-size:0.88rem;border:1px solid rgba(201,168,76,0.3);">
+            <i class="fas fa-arrow-left"></i> <span data-i18n="systems.browsePrograms">استعرض البرامج</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+  <!-- ═══════════════ END SYSTEMS BANNER ═══════════════ -->
+
+</main>
+
+<footer class="footer" aria-label="تذييل الصفحة">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong data-i18n="site.name">مسار العائلة المقدسة</strong>
+        <em data-i18n="site.fullName">Holy Family Trail · Egypt</em>
+        <p data-i18n="site.tagline">رحلة روحية تاريخية عبر أرض مصر على خطى العائلة المقدسة — مسيرة ألفَي عام من الإيمان والتراث والسلام.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/experienceholyfamilytrial" class="social-link" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="روابط المسار">
+        <h4 data-i18n="footer.trail">المسار</h4>
+        <ul>
+          <li><a href="history.html" data-i18n="footer.history">تاريخ المسار</a></li>
+          <li><a href="trip-planner.html" data-i18n="nav.tripPlanner">مخطط رحلتك</a></li>
+          <li><a href="index.html#tours" data-i18n="tours.title">الجولات الافتراضية</a></li>
+          <li><a href="index.html#gallery" data-i18n="gallery.title">معرض الصور</a></li>
+          <li><a href="faq.html" data-i18n="footer.faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="روابط الوجهات">
+        <h4 data-i18n="nav.destinations">الوجهات</h4>
+        <ul>
+          <li><a href="sharqia.html" data-i18n="nav.sharqia">الشرقية والدلتا</a></li>
+          <li><a href="cairo.html" data-i18n="nav.cairo">القاهرة</a></li>
+          <li><a href="beheira.html" data-i18n="nav.beheira">وادي النطرون</a></li>
+          <li><a href="minya.html" data-i18n="nav.minya">المنيا</a></li>
+          <li><a href="asyut.html" data-i18n="nav.asyut">أسيوط</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">تواصل معنا</h4>
+        <ul>
+          <li><a href="mailto:info@holyfamilytrail.com"><i class="fas fa-envelope"></i> info@holyfamilytrail.com</a></li>
+          <li><a href="tel:+20-01062210977"><i class="fas fa-phone"></i> +20 01062210977</a></li>
+          <li><a href="contact_us.html" data-i18n="footer.contactUs">نموذج التواصل</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer.copyright">© 2025 مسار العائلة المقدسة – Holy Family Trail Egypt. جميع الحقوق محفوظة.</p>
+      <p><a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a> · <a href="terms.html" data-i18n="footer.terms">الشروط والأحكام</a></p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">
+  <i class="fas fa-chevron-up"></i>
+</button>
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<script>
+  const PAGE_SITE = 'beheira';
+  
+  // ── SCROLL ──
+  const header = document.getElementById('header');
+  const bar = document.getElementById('progressBar');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY, m = document.body.scrollHeight - window.innerHeight;
+    header.classList.toggle('scrolled', s > 80);
+    bar.style.width = (s / m * 100) + '%';
+    backTop.classList.toggle('visible', s > 500);
+  });
+
+  // ── REVEAL ──
+  const ro = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in-view'); ro.unobserve(e.target); }
+  }), { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // ── MOBILE MENU ──
+  const toggle = document.getElementById('mobileToggle');
+  const nav = document.getElementById('navMenu');
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    const open = nav.classList.contains('open');
+    toggle.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+  });
+  document.querySelectorAll('.dropdown-toggle').forEach(btn => {
+    btn.addEventListener('click', e => {
+      if (window.innerWidth <= 768) { e.preventDefault(); btn.closest('.dropdown').classList.toggle('open'); }
+    });
+  });
+
+  // ── SITE DETAILS TOGGLE ──
+  document.querySelectorAll('.site-details-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const open = target.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.querySelector('i').className = open ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+    });
+  });
+
+  // ── AI STORY ──
+  let lastStory = '';
+  async function generateStory() {
+    const name = document.getElementById('sName')?.value.trim() || '';
+    const feeling = document.getElementById('sFeeling')?.value.trim() || '';
+    const site = document.getElementById('sSite')?.value || PAGE_SITE;
+    const out = document.getElementById('aiOut');
+    const btn = document.getElementById('genBtn');
+    const shareDiv = document.getElementById('shareDiv');
+    if (!feeling) { showToast('⚠️ اكتب انطباعك أولاً'); return; }
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ai-loading"> جاري الكتابة</span>';
+    out.style.display = 'block'; out.className = 'ai-output visible';
+    out.innerHTML = '<span class="ai-loading"> يصوغ الذكاء الاصطناعي شهادتك</span>';
+    const templates = [
+      (n,s,f) => `في لحظة خاشعة لن تُنسى، وقف${n?' '+n:' الحاج'} أمام ${s} وأحسّ أن الزمن توقف: "${f}" — شهادة روحية عميقة من مسار العائلة المقدسة في مصر. ✟ #HolyFamilyTrail`,
+      (n,s,f) => `"${f}" — هكذا وصف${n?' '+n:''} تجربته في ${s}. حين تطأ قدماك هذه الأرض المقدسة تُدرك أن ثمة بركة تسكن كل حجر. #Egypt #Pilgrimage`,
+      (n,s,f) => `يروي${n?' '+n:' أحد الحجاج'} عن رحلته إلى ${s}: "${f}" — رحلة على مسار العائلة المقدسة عبر مصر، جسر بين الإيمان والتاريخ. 🌟`
+    ];
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000,
+          messages: [{ role: 'user', content: `أنت كاتب روحي. اكتب شهادة روحية جميلة باللغة العربية الفصيحة (3-4 جمل) بناءً على: الاسم: ${name||'حاج'}, الموقع: ${site}, الانطباع: ${feeling}. ذكر اسم الموقع و"مسار العائلة المقدسة" واختم بعبارة ملهمة. لا مقدمات.` }] })
+      });
+      if (res.ok) { const d = await res.json(); lastStory = d.content?.find(b=>b.type==='text')?.text || templates[0](name,site,feeling); }
+      else throw new Error();
+    } catch { lastStory = templates[Math.floor(Math.random()*3)](name,site,feeling); }
+    out.textContent = lastStory;
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> توليد شهادتي';
+    if(shareDiv){ shareDiv.style.display = 'flex'; }
+    showToast('✨ تمت صياغة شهادتك!');
+  }
+  function copyStory(){ if(!lastStory)return; navigator.clipboard.writeText(lastStory).then(()=>showToast('✅ تم النسخ!')); }
+  function shareWA(){ window.open('https://wa.me/?text='+encodeURIComponent(lastStory+'\n\n🌐 holyfamilytrail.netlify.app')); }
+  function shareTW(){ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(lastStory.substring(0,240)+' #HolyFamilyTrail #Egypt')); }
+
+  // ── LAZY IMG ──
+  document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+    if (!('loading' in HTMLImageElement.prototype)) {
+      const obs = new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){img.src=img.dataset.src||img.src;o.unobserve(img);} });
+      obs.observe(img);
+    }
+  });
+
+  // ── TOAST ──
+  function showToast(msg){ const t=document.getElementById('toast'); t.innerHTML='<i class="fas fa-info-circle"></i> '+msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3500); }
+
+  
+  if(document.getElementById('page-map') && typeof L !== 'undefined') {
+    // Use i18n if available, otherwise fallback to default stops
+    if (window.i18n && window.i18n.createTranslatedMap) {
+      window.i18n.createTranslatedMap('page-map', 'beheira', [30.34, 30.29], 9);
+    } else {
+      const map = L.map('page-map', {scrollWheelZoom:false}).setView([30.34, 30.29], 9);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+      const goldIcon = L.divIcon({
+        className:'', iconSize:[28,28], iconAnchor:[14,28], popupAnchor:[0,-32],
+        html:`<div style="width:28px;height:28px;background:linear-gradient(135deg,#c9a84c,#f0d080);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);"></div>`
+      });
+      const stops = [
+        {c:[30.434,30.312], name:'دير الأنبا بيشوي', region:'وادي النطرون · البحيرة', desc:'أكبر أديرة وادي النطرون', page:'beheira.html'},
+        {c:[30.426,30.285], name:'دير السريان', region:'وادي النطرون', desc:'كنز المخطوطات النادرة', page:'beheira.html'},
+        {c:[30.408,30.205], name:'دير البراموس', region:'وادي النطرون', desc:'أقدم الأديرة في المنطقة', page:'beheira.html'},
+        {c:[30.427,30.461], name:'دير الأنبا مقار', region:'وادي النطرون', desc:'مرقد القديس مكاريوس الكبير', page:'beheira.html'}
+      ];
+      stops.forEach(m=>{
+        L.marker(m.c, {icon:goldIcon}).addTo(map).bindPopup(`
+          <div style="font-family:'Tajawal',sans-serif;direction:rtl;min-width:190px;">
+            <div style="background:#1a3a5c;color:#c9a84c;padding:6px 10px;margin:-8px -8px 8px;border-radius:4px 4px 0 0;font-size:0.72rem;font-weight:700;">المحطة · ${m.region}</div>
+            <strong style="color:#1a3a5c;font-size:.95rem;">${m.name}</strong>
+            <p style="font-size:.8rem;color:#555;margin:5px 0 7px;padding:5px;background:#f9f6ee;border-radius:4px;border-right:3px solid #c9a84c;font-style:italic;">${m.desc}</p>
+            <a href="${m.page}" style="background:#1a3a5c;color:#c9a84c;text-decoration:none;padding:5px 10px;border-radius:4px;font-size:.78rem;display:inline-block;">اكتشف ←</a>
+          </div>`);
+      });
+      const allCoords = [[30.582,31.528], [30.340,30.290], [30.005,31.230], [28.070,30.820], [27.140,31.130]];
+      L.polyline(allCoords, {color:'#c9a84c',weight:2,opacity:0.55,dashArray:'7,7'}).addTo(map);
+    }
+  }
+
+</script>
+
+<!-- ===================== i18n Script ===================== -->
+<script src="js/i18n.js"></script>
+
+</body>
+</html>

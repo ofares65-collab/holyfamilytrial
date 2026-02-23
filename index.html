@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO: Primary Meta Tags -->
+  <title data-i18n="site.name">مسار العائلة المقدسة في مصر | Holy Family Trail Egypt – Pilgrimage, Heritage & Spirituality</title>
+  <meta name="description" content="" data-i18n="site.description" />
+  <meta name="keywords" content="Holy Family Trail, Egypt pilgrimage, مسار العائلة المقدسة, Coptic heritage, spiritual tourism Egypt, sacred sites Egypt, رحلة روحية مصر, Virgin Mary Egypt, Monastery Egypt, Cairo Coptic, Wadi Natrun" />
+  <meta name="author" content="Holy Family Trail Egypt" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://holyfamilytrail.netlify.app/" />
+
+  <!-- SEO: Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://holyfamilytrail.netlify.app/" />
+  <meta property="og:title" content="" data-i18n="site.fullName" />
+  <meta property="og:description" content="" data-i18n="site.description" />
+  <meta property="og:image" content="https://holyfamilytrail.netlify.app/images/og-cover.jpg" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- SEO: Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="" data-i18n="site.name" />
+  <meta name="twitter:description" content="" data-i18n="site.description" />
+
+  <!-- Structured Data: Organization + TouristAttraction -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Holy Family Trail Egypt",
+        "alternateName": "مسار العائلة المقدسة",
+        "url": "https://holyfamilytrail.netlify.app",
+        "logo": "https://holyfamilytrail.netlify.app/images/logo192.png",
+        "contactPoint": { "@type": "ContactPoint", "telephone": "+20-01062210977", "contactType": "tourist information" },
+        "sameAs": ["https://www.facebook.com/experienceholyfamilytrial"]
+      },
+      {
+        "@type": "TouristDestination",
+        "name": "Holy Family Trail",
+        "description": "A 2,000-year-old pilgrimage route through Egypt following the journey of the Holy Family – Virgin Mary, Joseph, and infant Jesus – across sacred sites from Alexandria to Upper Egypt.",
+        "url": "https://holyfamilytrail.netlify.app",
+        "touristType": ["Religious tourists", "Heritage travelers", "Pilgrims"],
+        "geo": { "@type": "GeoCoordinates", "latitude": 27.0, "longitude": 31.0 }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" />
+
+  <!-- Fonts: Distinctive pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+  <style>
+    /* ====================================================
+       HOLY FAMILY TRAIL – DESIGN SYSTEM
+       Aesthetic: Sacred Illuminated Manuscript meets Modern Web
+       Palette: Celestial Blue + Heritage Gold + Ivory + Deep Night
+    ==================================================== */
+    :root {
+      --celestial: #1a3a5c;
+      --celestial-mid: #2a5298;
+      --celestial-light: #4a80c4;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --gold-pale: #fdf6e3;
+      --ivory: #faf8f3;
+      --ink: #1c1a16;
+      --warm-gray: #6b6560;
+      --parchment: #f5efe0;
+      --accent-rose: #8b3a52;
+      --accent-sand: #c4a882;
+      --shadow-gold: rgba(201,168,76,0.25);
+      --shadow-deep: rgba(26,58,92,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* RTL/LTR Support */
+    body.ltr-layout {
+      direction: ltr;
+      text-align: left;
+    }
+    
+    body.ltr-layout .dropdown-menu {
+      right: auto;
+      left: 0;
+    }
+    
+    body.ltr-layout .about-quote::before {
+      content: '"';
+    }
+    
+    body.ltr-layout .dest-arrow i {
+      transform: rotate(180deg);
+    }
+
+    /* ====== ORNAMENTAL DIVIDER ====== */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .ornament span { color: var(--gold); font-size: 1.4rem; }
+
+    /* ====== HEADER ====== */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(26, 58, 92, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      transition: all 0.3s;
+    }
+    .header.scrolled {
+      background: rgba(26, 58, 92, 0.99);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--celestial);
+      flex-shrink: 0;
+    }
+    .logo-text { color: #fff; }
+    .logo-text strong { display: block; font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .logo-text span { display: block; font-size: 0.7rem; color: var(--gold-light); letter-spacing: 0.05em; }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 0.25rem;
+      align-items: center;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.12);
+    }
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--celestial);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 10px;
+      min-width: 220px;
+      padding: 0.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      list-style: none;
+      z-index: 200;
+    }
+    .dropdown:hover .dropdown-menu { display: block; animation: dropIn 0.2s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .dropdown-menu li a {
+      display: block;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      padding: 0.6rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .dropdown-menu li a:hover { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+
+    .lang-select {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(74,128,196,0.15) 0%, transparent 50%),
+        linear-gradient(160deg, #0a1628 0%, #1a3a5c 40%, #0d2440 100%);
+    }
+    /* Animated star field */
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: var(--op, 0.7); transform: scale(1.1); }
+    }
+    /* Gold cross ornament */
+    .hero-ornament {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .hero-ornament svg {
+      width: 600px;
+      height: 600px;
+      opacity: 0.04;
+      animation: slowRotate 60s linear infinite;
+    }
+    @keyframes slowRotate { to { transform: rotate(360deg); } }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+    .hero-title em {
+      display: block;
+      color: var(--gold-light);
+      font-style: normal;
+      font-size: 0.65em;
+      letter-spacing: 0.12em;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 620px;
+      margin: 1.25rem auto 2.5rem;
+      line-height: 1.8;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.8s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #e8c05a);
+      color: var(--celestial);
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(201,168,76,0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(201,168,76,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* Hero stats bar */
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .hero-stat {
+      flex: 1;
+      max-width: 200px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      border-left: 1px solid rgba(201,168,76,0.15);
+    }
+    .hero-stat:last-child { border-left: none; }
+    .hero-stat strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      font-family: 'Amiri', serif;
+    }
+    .hero-stat span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== SECTION BASE ====== */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--celestial);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--warm-gray);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    /* ====== ABOUT SECTION ====== */
+    .about-section { background: var(--parchment); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--warm-gray);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-visual {
+      position: relative;
+    }
+    .about-map-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px var(--shadow-deep);
+      border: 3px solid rgba(201,168,76,0.3);
+    }
+    #hero-map { height: 380px; }
+    .about-float-card {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--celestial);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+    .about-float-card strong { display: block; font-size: 2rem; color: var(--gold-light); font-family: 'Amiri', serif; }
+    .about-float-card span { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+    /* ====== DESTINATIONS CARDS ====== */
+    .destinations-section { background: var(--parchment); }
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .dest-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow-deep);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid rgba(201,168,76,0.12);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 50px var(--shadow-deep);
+      border-color: rgba(201,168,76,0.4);
+    }
+    .dest-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .dest-img-placeholder {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--celestial) 0%, var(--celestial-mid) 100%);
+      color: var(--gold-light);
+    }
+    .dest-body { padding: 1.25rem 1.4rem; }
+    .dest-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .dest-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      color: var(--celestial);
+      margin-bottom: 0.5rem;
+    }
+    .dest-desc { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; margin-bottom: 1rem; }
+    .dest-meta { display: flex; justify-content: space-between; align-items: center; }
+    .dest-sites { font-size: 0.78rem; color: var(--accent-sand); font-weight: 600; }
+    .dest-arrow {
+      width: 32px; height: 32px;
+      background: var(--celestial);
+      color: var(--gold-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: all 0.25s;
+    }
+    .dest-card:hover .dest-arrow { background: var(--gold); color: var(--celestial); transform: translateX(-4px); }
+
+    /* ====== AI VISITOR STORIES ====== */
+    .stories-section { background: var(--celestial); position: relative; overflow: hidden; }
+    .stories-section::before {
+      content: '✟';
+      position: absolute;
+      font-size: 400px;
+      color: rgba(255,255,255,0.03);
+      top: -100px;
+      right: -50px;
+      font-family: serif;
+    }
+    .stories-section .section-title { color: #fff; }
+    .stories-section .section-sub { color: rgba(255,255,255,0.65); }
+    .ai-story-generator {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+    .ai-story-generator h3 { color: var(--gold-light); font-family: 'Amiri', serif; font-size: 1.4rem; margin-bottom: 1rem; }
+    .story-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: start; }
+    .story-form input, .story-form select {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 8px;
+      color: #fff;
+      padding: 0.75rem 1rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    .story-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .story-form input:focus, .story-form select:focus { outline: none; border-color: var(--gold); }
+    .story-form select option { background: var(--celestial); }
+    .btn-generate {
+      background: linear-gradient(135deg, var(--gold), #e8c05a);
+      color: var(--celestial);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,0.4); }
+    .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .ai-output-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.88);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      min-height: 60px;
+      display: none;
+      border-right: 4px solid var(--gold);
+    }
+    .ai-output-box.visible { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .story-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+    .story-card:hover { background: rgba(255,255,255,0.11); transform: translateY(-4px); }
+    .story-quote {
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      font-family: Georgia, serif;
+    }
+    .story-text { color: rgba(255,255,255,0.82); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.2rem; font-style: italic; }
+    .story-author { display: flex; align-items: center; gap: 0.75rem; }
+    .story-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--celestial-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .story-author-info strong { display: block; color: #fff; font-size: 0.9rem; }
+    .story-author-info span { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+
+    /* ====== AI BLOG SECTION ====== */
+    .blog-section { background: var(--ivory); }
+    .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .ai-suggest-btn {
+      background: transparent;
+      border: 1.5px solid var(--celestial-mid);
+      color: var(--celestial-mid);
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .ai-suggest-btn:hover { background: var(--celestial-mid); color: #fff; }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+    .blog-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow-deep);
+      border: 1px solid rgba(201,168,76,0.1);
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px var(--shadow-deep); }
+    .blog-img-placeholder {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .blog-card-body { padding: 1.5rem; }
+    .blog-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .blog-card-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      color: var(--celestial);
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+    .blog-excerpt { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.65; margin-bottom: 1rem; }
+    .blog-meta { font-size: 0.78rem; color: var(--accent-sand); display: flex; gap: 1rem; }
+
+    .blog-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+    .blog-mini {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      box-shadow: 0 2px 10px var(--shadow-deep);
+      transition: all 0.25s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .blog-mini:hover { transform: translateX(-4px); }
+    .blog-mini-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .blog-mini-cat { font-size: 0.7rem; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; display: block; margin-bottom: 0.2rem; }
+    .blog-mini-title { font-size: 0.9rem; color: var(--celestial); font-weight: 600; line-height: 1.4; }
+
+    /* AI Topic suggestions */
+    .ai-topics-panel {
+      background: var(--parchment);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+      display: none;
+    }
+    .ai-topics-panel.visible { display: block; animation: fadeIn 0.4s ease; }
+    .ai-topics-panel h4 { color: var(--celestial); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .topic-chip {
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      color: var(--celestial);
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .topic-chip:hover { background: var(--gold); color: var(--celestial); }
+
+    /* ====== GALLERY SECTION ====== */
+    .gallery-section { background: var(--celestial); padding: 5rem 0; }
+    .gallery-section .section-title { color: #fff; }
+    .gallery-section .section-sub { color: rgba(255,255,255,0.6); }
+    .gallery-masonry {
+      columns: 4;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding: 0 1.5rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-placeholder {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-radius: 12px;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,58,92,0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: 0.35s;
+      padding: 1rem;
+    }
+    .gallery-overlay-icon { color: var(--gold-light); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .gallery-alt-text { color: rgba(255,255,255,0.9); font-size: 0.78rem; text-align: center; line-height: 1.4; font-style: italic; }
+    .ai-alt-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(201,168,76,0.9);
+      color: var(--celestial);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ====== DISCOVER MORE ====== */
+    .discover-section { background: var(--parchment); }
+    .discover-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .discover-tab {
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      border: 1.5px solid #ddd;
+      background: transparent;
+      color: var(--warm-gray);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .discover-tab.active, .discover-tab:hover { background: var(--celestial); border-color: var(--celestial); color: #fff; }
+    .discover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .discover-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.4rem;
+      border: 1px solid rgba(201,168,76,0.12);
+      box-shadow: 0 3px 15px var(--shadow-deep);
+      transition: all 0.3s;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .discover-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.4); }
+    .discover-card-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--celestial), var(--celestial-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .discover-card-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .discover-card-title { font-size: 0.97rem; font-weight: 700; color: var(--celestial); margin-bottom: 0.5rem; line-height: 1.4; }
+    .discover-card-desc { font-size: 0.84rem; color: var(--warm-gray); line-height: 1.6; }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(201,168,76,0.12);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 50px;
+      margin-top: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ====== VIRTUAL TOURS ====== */
+    .tours-section { background: var(--ivory); }
+    .tours-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .tour-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow-deep);
+      border: 1px solid rgba(201,168,76,0.12);
+    }
+    .tour-video { aspect-ratio: 16/9; }
+    .tour-video iframe { width: 100%; height: 100%; border: none; }
+    .tour-video-placeholder {
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--celestial) 0%, var(--celestial-mid) 100%);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+    .tour-video-placeholder i { font-size: 2.5rem; opacity: 0.7; }
+    .tour-body { padding: 1.25rem 1.4rem; }
+    .tour-title { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--celestial); margin-bottom: 0.5rem; }
+    .tour-desc { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; margin-bottom: 1rem; }
+    .tour-link { color: var(--celestial-mid); font-size: 0.88rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .tour-link:hover { color: var(--gold); }
+
+    /* ====== CTA SECTION ====== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--celestial) 0%, #0d1f3d 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-section .container { position: relative; z-index: 1; }
+    .cta-section h2 { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); color: #fff; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.7); font-size: 1.05rem; max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.8; }
+
+    /* ====== FOOTER ====== */
+    .footer {
+      background: #0a1628;
+      color: rgba(255,255,255,0.7);
+      padding: 4rem 1.5rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-brand strong { display: block; font-family: 'Amiri', serif; font-size: 1.3rem; color: #fff; margin-bottom: 0.25rem; }
+    .footer-brand em { display: block; color: var(--gold-light); font-size: 0.8rem; margin-bottom: 1rem; font-style: normal; letter-spacing: 0.08em; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .social-links { display: flex; gap: 0.6rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      transition: all 0.25s;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .social-link:hover { background: var(--gold); border-color: var(--gold); color: var(--celestial); }
+    .footer-col h4 { color: var(--gold-light); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ====== LOADING SPINNER ====== */
+    .ai-loading { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gold-light); font-size: 0.9rem; }
+    .ai-loading::after {
+      content: '';
+      width: 14px; height: 14px;
+      border: 2px solid rgba(201,168,76,0.3);
+      border-top-color: var(--gold-light);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ====== FADE-IN OBSERVER ====== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .gallery-masonry { columns: 3; }
+      .hero-stats { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; position: fixed; top: 72px; inset-inline: 0; background: var(--celestial); padding: 1rem; flex-direction: column; border-top: 1px solid rgba(201,168,76,0.2); }
+      .nav-menu.open { display: flex; }
+      .dropdown-menu { position: static; display: none; background: rgba(255,255,255,0.06); border: none; box-shadow: none; }
+      .dropdown.open .dropdown-menu { display: block; }
+      .mobile-toggle { display: flex; align-items: center; }
+      .story-form { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 2; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .gallery-masonry { columns: 1; }
+      .hero-cta { flex-direction: column; align-items: center; }
+    }
+
+    /* ====== PRINT ====== */
+    @media print {
+      .header, .hero-cta, .ai-story-generator, .btn-generate, .footer { display: none !important; }
+      .hero { min-height: auto; padding: 2rem; }
+      .hero-bg { display: none; }
+      .hero-title { color: var(--celestial) !important; }
+    }
+
+    /* ====== SCROLL PROGRESS ====== */
+    .scroll-progress {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(201,168,76,0.15);
+      z-index: 999;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      background: linear-gradient(to left, var(--gold), var(--gold-light));
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* ====== BACK TO TOP ====== */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 46px;
+      height: 46px;
+      background: var(--gold);
+      color: var(--celestial);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+      border: none;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 500;
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--gold-light); }
+
+    /* ====== NOTIFICATION TOAST ====== */
+    .toast {
+      position: fixed;
+      top: 90px;
+      right: 1.5rem;
+      background: var(--celestial);
+      color: #fff;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.9rem;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      transform: translateX(150%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .toast.show { transform: translateX(0); }
+  </style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="progressBar"></div></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="header-container">
+    <a href="index.html" class="logo-wrap" aria-label="Holy Family Trail – الرئيسية">
+      <div class="logo-icon">✟</div>
+      <div class="logo-text">
+        <strong data-i18n="site.name">مسار العائلة المقدسة</strong>
+        <span data-i18n="site.fullName">Holy Family Trail · Egypt</span>
+      </div>
+    </a>
+
+    <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav aria-label="القائمة الرئيسية">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="index.html" class="nav-link active" data-i18n="nav.home">الرئيسية</a></li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle"><span data-i18n="nav.destinations">الوجهات</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="sharqia.html" data-i18n="nav.sharqia">الشرقية والدلتا</a></li>
+            <li><a href="beheira.html" data-i18n="nav.beheira">البحيرة – وادي النطرون</a></li>
+            <li><a href="cairo.html" data-i18n="nav.cairo">القاهرة</a></li>
+            <li><a href="minya.html" data-i18n="nav.minya">المنيا</a></li>
+            <li><a href="asyut.html" data-i18n="nav.asyut">أسيوط</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle"><span data-i18n="nav.activities">الأنشطة</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="religious_visits.html" data-i18n="nav.religiousVisits">الحج الروحي</a></li>
+            <li><a href="heritage.html" data-i18n="nav.heritage">استكشاف التراث</a></li>
+            <li><a href="nature.html" data-i18n="nav.nature">الطبيعة والهدوء</a></li>
+            <li><a href="coptic_culture.html" data-i18n="nav.copticCulture">الثقافة القبطية</a></li>
+            <li><a href="local_cuisine.html" data-i18n="nav.localCuisine">المأكولات المحلية</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle"><span data-i18n="nav.plan">خطط &amp; احجز</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="trip-planner.html"><i class="fas fa-route" style="margin-left:0.4rem;color:var(--gold);"></i> <span data-i18n="nav.tripPlanner">مخطط رحلتك</span></a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check" style="margin-left:0.4rem;color:var(--gold);"></i> <span data-i18n="nav.booking">حجز البرامج السياحية</span></a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="gallery.html" class="nav-link" data-i18n="gallery.pageTitle">معرض الصور</a></li>
+      </ul>
+    </nav>
+
+    <select class="lang-select" aria-label="اختر اللغة">
+ 
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="es">Español</option>
+                <option value="pl">Polski</option>
+                <option value="ru">Русский</option>
+                <option value="pt">Português</option>
+                <option value="ko">한국어</option>
+                <option value="zh">中文</option>
+            </select>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" aria-label="رئيسية مسار العائلة المقدسة">
+  <div class="hero-bg"></div>
+
+  <!-- Star field -->
+  <div class="hero-stars" id="starField" aria-hidden="true"></div>
+
+  <!-- Ornamental cross -->
+  <div class="hero-ornament" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" stroke="#c9a84c" stroke-width="1"/>
+      <circle cx="100" cy="100" r="75" stroke="#c9a84c" stroke-width="0.5"/>
+      <line x1="100" y1="5" x2="100" y2="195" stroke="#c9a84c" stroke-width="1.5"/>
+      <line x1="5" y1="100" x2="195" y2="100" stroke="#c9a84c" stroke-width="1.5"/>
+      <line x1="33" y1="33" x2="167" y2="167" stroke="#c9a84c" stroke-width="0.5"/>
+      <line x1="167" y1="33" x2="33" y2="167" stroke="#c9a84c" stroke-width="0.5"/>
+      <circle cx="100" cy="100" r="12" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      <path d="M80 55 L100 35 L120 55 L115 55 L115 85 L125 85 L125 115 L115 115 L115 145 L105 145 L105 115 L95 115 L95 145 L85 145 L85 115 L75 115 L75 85 L85 85 L85 55 Z" fill="#c9a84c" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star"></i> <span data-i18n="hero.badge">رحلة تاريخية روحية · Holy Pilgrimage</span></div>
+    <h1 class="hero-title">
+      <span data-i18n="hero.title">مسار العائلة المقدسة</span>
+      <em data-i18n="hero.subtitle">Holy Family Trail – Egypt</em>
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">
+      على خطى السيدة مريم العذراء ويوسف النجار والطفل يسوع — رحلة مباركة عبر أرض مصر قبل ألفي عام، لا تزال تُلهم ملايين الحجاج والباحثين عن السكينة الروحية.
+    </p>
+    <div class="hero-cta">
+      <a href="trip-planner.html" class="btn-primary">
+        <i class="fas fa-route"></i>
+        <span data-i18n="hero.ctaPlanner">مخطط رحلتك</span>
+      </a>
+      <a href="booking.html" class="btn-primary" style="background:linear-gradient(135deg,#2a5298,#1a3a5c);">
+        <i class="fas fa-calendar-check"></i>
+        <span data-i18n="hero.ctaBooking">احجز رحلتك الآن</span>
+      </a>
+      <a href="#about" class="btn-outline">
+        <i class="fas fa-play-circle"></i>
+        <span data-i18n="hero.ctaDiscover">اكتشف المسار</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="أرقام عن المسار">
+    <div class="hero-stat"><strong>+2000</strong><span data-i18n="hero.statsYears">عام من التاريخ</span></div>
+    <div class="hero-stat"><strong>25</strong><span data-i18n="hero.statsSites">موقع مقدس</span></div>
+    <div class="hero-stat"><strong>5</strong><span data-i18n="hero.statsGovernorates">محافظات مصرية</span></div>
+    <div class="hero-stat"><strong>∞</strong><span data-i18n="hero.statsFaith">روح الإيمان</span></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT + MAP ===================== -->
+<section class="about-section section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-label" data-i18n="about.label">✦ تراث إنساني عريق</span>
+        <h2 class="section-title" id="about-heading" data-i18n="about.title">نبذة عن مسار العائلة المقدسة</h2>
+        <p data-i18n="about.p1">مسار العائلة المقدسة في مصر هو رحلة تاريخية ودينية فريدة تمتد عبر أكثر من ألفي عام، عندما لجأت العائلة المقدسة — السيدة مريم العذراء ويوسف النجار والطفل يسوع — إلى مصر هربًا من بطش هيرودس. يُعدّ هذا المسار من أغنى مسالك الحج المسيحي في العالم، إذ يربط مواقع متعددة من الإسكندرية شمالًا حتى أسيوط جنوبًا.</p>
+        <p data-i18n="about.p2">تُشكّل هذه الرحلة الروحية جسرًا بين الحاضر والماضي؛ حيث تتشابك فيها قصص المعجزات مع التراث الكنسي القبطي، وتتجلى في الكنائس الأثرية والأديرة التاريخية والآبار المباركة المنتشرة عبر ربوع مصر.</p>
+        <p data-i18n="about.p3">يستقطب المسار حجاجًا وسياحًا من شتى أنحاء العالم ممن يسعون إلى اكتشاف أعماق الإيمان المسيحي في مهده التاريخي الأصيل.</p>
+        <a href="history.html" class="btn-primary" style="display:inline-flex; margin-top: 1rem;">
+          <i class="fas fa-book-open"></i>
+          <span data-i18n="about.readMore">اقرأ التاريخ الكامل</span>
+        </a>
+      </div>
+
+      <div class="about-visual reveal">
+        <div class="about-map-frame">
+          <div id="hero-map" role="application" aria-label="خريطة مسار العائلة المقدسة"></div>
+        </div>
+        <div class="about-float-card">
+          <strong>25+</strong>
+          <span><span data-i18n="about.floatCard">موقع مقدس على المسار</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DESTINATIONS ===================== -->
+<section class="destinations-section section" id="destinations" aria-labelledby="dest-heading">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 0.5rem;" class="reveal">
+      <span class="section-label" data-i18n="destinations.label">✦ محطات المسار المقدس</span>
+      <h2 class="section-title" id="dest-heading" data-i18n="destinations.title">أبرز الوجهات</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-i18n="destinations.subtitle">
+        من الدلتا الخضراء إلى صعيد مصر العريق — كل محطة على مسار العائلة المقدسة تحمل أسرارًا روحية وتاريخية فريدة
+      </p>
+    </div>
+
+    <div class="destinations-grid">
+      <a href="sharqia.html" class="dest-card reveal" aria-label="الشرقية والدلتا">
+        <div class="dest-img-placeholder" style="background: linear-gradient(135deg, #1a3a5c, #2a7a4a);">🌿</div>
+        <div class="dest-body">
+          <span class="dest-tag" data-i18n="destinations.sharqia.tag">محطة الرحلة الأولى</span>
+          <h3 class="dest-name" data-i18n="destinations.sharqia.name">الشرقية والدلتا</h3>
+          <p class="dest-desc" data-i18n="destinations.sharqia.desc">بوابة رحلة العائلة المقدسة — تل بسطا ومنطقة الدلتا حيث بدأت الرحلة المقدسة وظهرت معجزة تفجير نبع ماء.</p>
+          <div class="dest-meta">
+            <span class="dest-sites"><span data-i18n="destinations.sharqia.sites">3 مواقع رئيسية</span></span>
+            <span class="dest-arrow"><i class="fas fa-arrow-left"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="beheira.html" class="dest-card reveal" aria-label="البحيرة ووادي النطرون">
+        <div class="dest-img-placeholder" style="background: linear-gradient(135deg, #1a3a5c, #4a6080);">🏛️</div>
+        <div class="dest-body">
+          <span class="dest-tag" data-i18n="destinations.beheira.tag">مهد الرهبنة القبطية</span>
+          <h3 class="dest-name" data-i18n="destinations.beheira.name">البحيرة – وادي النطرون</h3>
+          <p class="dest-desc" data-i18n="destinations.beheira.desc">وادي النطرون — منارة الرهبنة المسيحية في العالم، حيث أُسِّست أولى أديرة التاريخ المسيحي على يد رهبان الصحراء.</p>
+          <div class="dest-meta">
+            <span class="dest-sites"><span data-i18n="destinations.beheira.sites">4 أديرة أثرية</span></span>
+            <span class="dest-arrow"><i class="fas fa-arrow-left"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="cairo.html" class="dest-card reveal" aria-label="القاهرة – مصر القديمة">
+        <div class="dest-img-placeholder" style="background: linear-gradient(135deg, #1a3a5c, #8b3a52);">🕍</div>
+        <div class="dest-body">
+          <span class="dest-tag" data-i18n="destinations.cairo.tag">قلب المسار</span>
+          <h3 class="dest-name" data-i18n="destinations.cairo.name">القاهرة – مصر القديمة</h3>
+          <p class="dest-desc" data-i18n="destinations.cairo.desc">الكنيسة المعلقة، كنيسة السيدة العذراء بالمعادي، دير الشمع — حيث تحتضن مصر القديمة أقدم الكنائس المسيحية في أفريقيا.</p>
+          <div class="dest-meta">
+            <span class="dest-sites"><span data-i18n="destinations.cairo.sites">8 مواقع مقدسة</span></span>
+            <span class="dest-arrow"><i class="fas fa-arrow-left"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="minya.html" class="dest-card reveal" aria-label="المنيا – جبل الطير">
+        <div class="dest-img-placeholder" style="background: linear-gradient(135deg, #1a3a5c, #c9a84c);">🌄</div>
+        <div class="dest-body">
+          <span class="dest-tag" data-i18n="destinations.minya.tag">أرض المعجزات</span>
+          <h3 class="dest-name" data-i18n="destinations.minya.name">المنيا – جبل الطير</h3>
+          <p class="dest-desc" data-i18n="destinations.minya.desc">جبل الطير، دير جبل الطير — حيث تركت كف السيد المسيح أثرًا خالدًا في الصخر، وتجمع الطيور لتحيي العائلة المقدسة.</p>
+          <div class="dest-meta">
+            <span class="dest-sites"><span data-i18n="destinations.minya.sites">5 مواقع روحية</span></span>
+            <span class="dest-arrow"><i class="fas fa-arrow-left"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="asyut.html" class="dest-card reveal" aria-label="أسيوط – دير المحرق">
+        <div class="dest-img-placeholder" style="background: linear-gradient(135deg, #1a3a5c, #2e6b4a);">🏔️</div>
+        <div class="dest-body">
+          <span class="dest-tag" data-i18n="destinations.asyut.tag">النهاية والميلاد الجديد</span>
+          <h3 class="dest-name" data-i18n="destinations.asyut.name">أسيوط – دير المحرق</h3>
+          <p class="dest-desc" data-i18n="destinations.asyut.desc">دير المحرق — أقدس بقاع مصر في هذا المسار. أقامت فيه العائلة المقدسة ستة أشهر وعشرة أيام قبل العودة إلى الأرض المقدسة.</p>
+          <div class="dest-meta">
+            <span class="dest-sites"><span data-i18n="destinations.asyut.sites">6 مواقع أثرية</span></span>
+            <span class="dest-arrow"><i class="fas fa-arrow-left"></i></span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI VISITOR STORIES ===================== -->
+<section class="stories-section section" id="stories" aria-labelledby="stories-heading">
+  <div class="container">
+    <div class="reveal" style="margin-bottom: 2.5rem;">
+      <span class="section-label" style="color: var(--gold-light);" data-i18n="stories.label">✦ أصوات الحجاج</span>
+      <h2 class="section-title" id="stories-heading" data-i18n="stories.title">قصص الزوار</h2>
+      <p class="section-sub" data-i18n="stories.subtitle">شارك تجربتك الروحية، ودع الذكاء الاصطناعي يُحوّلها إلى شهادة ملهمة قابلة للمشاركة</p>
+    </div>
+
+    <!-- AI Story Generator -->
+    <div class="ai-story-generator reveal">
+      <h3><i class="fas fa-sparkles" style="color: var(--gold);"></i> <span data-i18n="stories.generatorTitle">اكتب تجربتك الروحية</span></h3>
+      <p style="color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-bottom: 1.25rem;" data-i18n="stories.generatorDesc">أدخل بياناتك وانطباعك، وسيقوم الذكاء الاصطناعي بصياغة شهادة روحية جميلة</p>
+      <div class="story-form">
+        <input type="text" id="visitorName" data-i18n-placeholder="stories.namePlaceholder" placeholder="اسمك (اختياري)" aria-label="اسم الزائر" />
+        <select id="visitedSite" aria-label="الموقع الذي زرته">
+          <option value="" data-i18n="stories.sitePlaceholder">اختر الموقع الذي زرته</option>
+          <option value="الكنيسة المعلقة بالقاهرة" data-i18n="stories.site1">الكنيسة المعلقة – القاهرة</option>
+          <option value="دير المحرق بأسيوط" data-i18n="stories.site2">دير المحرق – أسيوط</option>
+          <option value="جبل الطير بالمنيا" data-i18n="stories.site3">جبل الطير – المنيا</option>
+          <option value="وادي النطرون" data-i18n="stories.site4">وادي النطرون – البحيرة</option>
+          <option value="تل بسطا بالشرقية" data-i18n="stories.site5">تل بسطا – الشرقية</option>
+          <option value="دير الأنبا بيشوي" data-i18n="stories.site6">دير الأنبا بيشوي</option>
+        </select>
+        <button class="btn-generate" id="generateStory" onclick="generateStory()" aria-label="توليد الشهادة بالذكاء الاصطناعي">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <span data-i18n="stories.generateBtn">توليد شهادتي</span>
+        </button>
+      </div>
+      <input type="text" id="visitorFeeling" data-i18n-placeholder="stories.feelingPlaceholder" placeholder="اكتب انطباعك أو أهم ما شعرت به..." style="width:100%; margin-top: 0.75rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; color: #fff; padding: 0.75rem 1rem; font-family: 'Tajawal', sans-serif; font-size: 0.92rem;" aria-label="انطباعك عن الزيارة" />
+      <div id="storyOutput" class="ai-output-box" role="status" aria-live="polite"></div>
+      <div id="shareActions" style="display:none; margin-top: 0.75rem; display: none; gap: 0.5rem; flex-wrap: wrap;" aria-label="مشاركة الشهادة">
+        <button onclick="copyStory()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.85rem;"><i class="fas fa-copy"></i> <span data-i18n="stories.copy">نسخ</span></button>
+        <button onclick="shareWhatsApp()" style="background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.3); color: #25d366; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.85rem;"><i class="fab fa-whatsapp"></i> <span data-i18n="stories.whatsapp">واتساب</span></button>
+        <button onclick="shareTwitter()" style="background: rgba(29,161,242,0.1); border: 1px solid rgba(29,161,242,0.3); color: #1da1f2; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.85rem;"><i class="fab fa-twitter"></i> <span data-i18n="stories.twitter">تويتر</span></button>
+      </div>
+    </div>
+
+    <!-- Existing Stories -->
+    <div class="stories-grid">
+      <article class="story-card reveal">
+        <div class="story-quote">"</div>
+        <p class="story-text" data-i18n="stories.story1">حين وطأت قدماي عتبة دير المحرق، شعرت أن روحي خرجت من ضغوط الحياة إلى عالم آخر ملئه السلام. الهدوء هناك ليس مجرد غياب الضوضاء، بل حضور حقيقي يُلمس بالقلب.</p>
+        <div class="story-author">
+          <div class="story-avatar">م.أ</div>
+          <div class="story-author-info">
+            <strong data-i18n="stories.story1Author">مريم أنور</strong>
+            <span data-i18n="stories.story1Title">زائرة من القاهرة · دير المحرق</span>
+          </div>
+        </div>
+      </article>
+      <article class="story-card reveal">
+        <div class="story-quote">"</div>
+        <p class="story-text" data-i18n="stories.story2">Standing at the Hanging Church in Old Cairo, I felt connected to centuries of prayers echoed in the same walls. This trail isn't just tourism — it's a deep spiritual journey that changed how I see faith.</p>
+        <div class="story-author">
+          <div class="story-avatar">R.M</div>
+          <div class="story-author-info">
+            <strong data-i18n="stories.story2Author">Rachel Mitchell</strong>
+            <span data-i18n="stories.story2Title">Pilgrim from London · Old Cairo</span>
+          </div>
+        </div>
+      </article>
+      <article class="story-card reveal">
+        <div class="story-quote">"</div>
+        <p class="story-text" data-i18n="stories.story3">جبل الطير — لا يمكنني وصف ما شعرت به عند رؤية أثر الكف المقدسة منقوشًا في الصخر. لحظة تقف فيها خارج الزمن، تتلمس الإيمان بيدك.</p>
+        <div class="story-author">
+          <div class="story-avatar">ي.ح</div>
+          <div class="story-author-info">
+            <strong data-i18n="stories.story3Author">يوسف حنا</strong>
+            <span data-i18n="stories.story3Title">حاج من أسيوط · جبل الطير</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI BLOG ===================== -->
+<section class="blog-section section" id="blog" aria-labelledby="blog-heading">
+  <div class="container">
+    <div class="blog-header reveal">
+      <div>
+        <span class="section-label" data-i18n="blog.label">✦ مدونة التراث والروحانية</span>
+        <h2 class="section-title" id="blog-heading" data-i18n="blog.title">آخر المقالات</h2>
+      </div>
+      <button class="ai-suggest-btn" onclick="suggestTopics()" aria-label="اقتراح مواضيع جديدة بالذكاء الاصطناعي">
+        <i class="fas fa-lightbulb"></i>
+        <span data-i18n="blog.suggestBtn">اقترح موضوعًا بالذكاء الاصطناعي</span>
+      </button>
+    </div>
+
+    <!-- AI Topic suggestions panel -->
+    <div class="ai-topics-panel" id="topicsPanel" aria-live="polite">
+      <h4><i class="fas fa-wand-magic-sparkles" style="color: var(--gold);"></i> مواضيع مقترحة بالذكاء الاصطناعي:</h4>
+      <div class="topic-chips" id="topicChips"></div>
+    </div>
+
+    <div class="blog-grid reveal">
+      <a href="history.html" class="blog-card" aria-label="مقال رئيسي عن مسار العائلة المقدسة">
+        <div class="blog-img-placeholder" style="background: linear-gradient(135deg, #1a3a5c, #4a80c4);">✟</div>
+        <div class="blog-card-body">
+          <span class="blog-cat" data-i18n="blog.mainCat">تراث · Heritage</span>
+          <h3 class="blog-card-title" data-i18n="blog.mainTitle">رحلة العائلة المقدسة: قراءة في النص التاريخي والروحي</h3>
+          <p class="blog-excerpt" data-i18n="blog.mainExcerpt">تستند رحلة العائلة المقدسة إلى مصادر تاريخية وروائع الكتابات الآبائية القبطية. نستعرض هنا أبرز المحطات وما تحمله من دلالات روحية وتراثية لا تزال حية حتى اليوم...</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.mainMeta"><i class="fas fa-calendar-alt"></i> يناير 2025 · <i class="fas fa-clock"></i> 8 دقائق · <i class="fas fa-tag"></i> تراث، روحانية</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="blog-sidebar">
+        <a href="heritage.html" class="blog-mini" aria-label="مقال عن التراث القبطي">
+          <div class="blog-mini-icon" style="background: rgba(42,82,152,0.1);">⛪</div>
+          <div>
+            <span class="blog-mini-cat" data-i18n="blog.mini1Cat">الثقافة القبطية</span>
+            <p class="blog-mini-title" data-i18n="blog.mini1Title">فن الأيقونات القبطية: رسالة روحية خالدة</p>
+          </div>
+        </a>
+        <a href="nature.html" class="blog-mini" aria-label="مقال عن طبيعة مسار العائلة المقدسة">
+          <div class="blog-mini-icon" style="background: rgba(46,139,87,0.1);">🌿</div>
+          <div>
+            <span class="blog-mini-cat" data-i18n="blog.mini2Cat">الطبيعة</span>
+            <p class="blog-mini-title" data-i18n="blog.mini2Title">واحات الصحراء المصرية على طريق الحج</p>
+          </div>
+        </a>
+        <a href="religious_visits.html" class="blog-mini" aria-label="مقال عن الحج الروحي">
+          <div class="blog-mini-icon" style="background: rgba(201,168,76,0.12);">🕯️</div>
+          <div>
+            <span class="blog-mini-cat" data-i18n="blog.mini3Cat">الحج الروحي</span>
+            <p class="blog-mini-title" data-i18n="blog.mini3Title">دليل الحاج: كيف تستعد لرحلة مسار العائلة المقدسة؟</p>
+          </div>
+        </a>
+        <a href="local_cuisine.html" class="blog-mini" aria-label="مقال عن المأكولات المحلية">
+          <div class="blog-mini-icon" style="background: rgba(139,58,82,0.1);">🍞</div>
+          <div>
+            <span class="blog-mini-cat" data-i18n="blog.mini4Cat">المأكولات</span>
+            <p class="blog-mini-title" data-i18n="blog.mini4Title">خبز القرابين والمأكولات القبطية التراثية</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+  <div style="text-align:center; padding: 0 1.5rem; margin-bottom: 0;" class="reveal">
+    <span class="section-label" style="color: var(--gold-light);" data-i18n="gallery.label">✦ معرض الصور</span>
+    <h2 class="section-title" id="gallery-heading" data-i18n="gallery.title">صور من المسار المقدس</h2>
+    <p class="section-sub" style="color: rgba(255,255,255,0.6); margin: 0 auto; max-width:600px;" data-i18n="gallery.subtitle">كل صورة تحكي قصة إيمان — يُولّد الذكاء الاصطناعي تلقائيًا وصفًا دقيقًا لكل صورة لتعزيز إمكانية الوصول وتحسين محركات البحث</p>
+  </div>
+
+  <div class="gallery-masonry" id="galleryMasonry" role="list" aria-label="معرض صور مسار العائلة المقدسة">
+    <!-- Gallery items generated dynamically via JS -->
+  </div>
+
+  <div style="text-align:center; margin-top: 2rem;">
+    <a href="gallery.html" class="btn-primary" style="display: inline-flex;">
+      <i class="fas fa-images"></i>
+      <span data-i18n="gallery.viewAll">عرض جميع الصور</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== VIRTUAL TOURS ===================== -->
+<section class="tours-section section" id="tours" aria-labelledby="tours-heading">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="section-label" data-i18n="tours.label">✦ استكشف افتراضيًا</span>
+      <h2 class="section-title" id="tours-heading" data-i18n="tours.title">جولات افتراضية</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-i18n="tours.subtitle">قُم برحلة افتراضية إلى أبرز محطات مسار العائلة المقدسة — من أي مكان في العالم</p>
+    </div>
+    <div class="tours-grid">
+      <div class="tour-card reveal">
+        <div class="tour-video-placeholder" aria-label="جولة افتراضية في تل بسطا - الشرقية">
+          <i class="fas fa-play-circle"></i>
+          <span data-i18n="tours.sharqia">تل بسطا – الشرقية</span>
+          <small style="opacity:0.6; font-size:0.75rem;" data-i18n="tours.virtualTour">جولة افتراضية تفاعلية</small>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-title" data-i18n="tours.sharqia">تل بسطا (الشرقية)</h3>
+          <p class="tour-desc" data-i18n="tours.sharqiaDesc">اكتشف موقع تل بسطا حيث أحدث السيد المسيح معجزة تفجير نبع ماء في بدايات الرحلة المقدسة.</p>
+          <a href="https://www.experienceegypt.eg/Virtualtour/delta/" target="_blank" rel="noopener noreferrer" class="tour-link">
+            <i class="fas fa-external-link-alt"></i> <span data-i18n="tours.explore">استكشف المزيد</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="tour-card reveal">
+        <div class="tour-video-placeholder" aria-label="جولة افتراضية في وادي النطرون" style="background: linear-gradient(135deg, #2a5298, #1a3a5c);">
+          <i class="fas fa-play-circle"></i>
+          <span data-i18n="tours.beheira">وادي النطرون – البحيرة</span>
+          <small style="opacity:0.6; font-size:0.75rem;" data-i18n="tours.virtualTour">جولة افتراضية تفاعلية</small>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-title" data-i18n="tours.beheira">وادي النطرون (البحيرة)</h3>
+          <p class="tour-desc" data-i18n="tours.beheiraDesc">استمتع بجولة ساحرة في وادي النطرون — مهد الرهبنة القبطية ومنارة الإيمان المسيحي في أفريقيا.</p>
+          <a href="https://www.experienceegypt.eg/Virtualtour/Wadi_El_Natrun/" target="_blank" rel="noopener noreferrer" class="tour-link">
+            <i class="fas fa-external-link-alt"></i> <span data-i18n="tours.explore">استكشف المزيد</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="tour-card reveal">
+        <div class="tour-video-placeholder" aria-label="جولة افتراضية في جبل الطير" style="background: linear-gradient(135deg, #c9a84c, #8b6020);">
+          <i class="fas fa-play-circle"></i>
+          <span data-i18n="tours.minya">جبل الطير – المنيا</span>
+          <small style="opacity:0.6; font-size:0.75rem;" data-i18n="tours.virtualTour">جولة افتراضية تفاعلية</small>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-title" data-i18n="tours.minya">جبل الطير (المنيا)</h3>
+          <p class="tour-desc" data-i18n="tours.minyaDesc">استكشف كنيسة السيدة العذراء بجبل الطير حيث تركت كف السيد المسيح أثرًا لا يزال ماثلًا حتى اليوم.</p>
+          <a href="https://www.experienceegypt.eg/Virtualtour/jabal_attayr/" target="_blank" rel="noopener noreferrer" class="tour-link">
+            <i class="fas fa-external-link-alt"></i> <span data-i18n="tours.explore">استكشف المزيد</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DISCOVER MORE ===================== -->
+<section class="discover-section section" id="discover" aria-labelledby="discover-heading">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 0.5rem;" class="reveal">
+      <span class="section-label" data-i18n="discover.label">✦ استكشف أكثر</span>
+      <h2 class="section-title" id="discover-heading" data-i18n="discover.title">اكتشف أكثر</h2>
+      <p class="section-sub" style="margin: 0 auto;" data-i18n="discover.subtitle">يقترح الذكاء الاصطناعي لك مقالات وفيديوهات وكتبًا مختارة مرتبطة بمسار العائلة المقدسة</p>
+    </div>
+
+    <div class="discover-tabs" style="margin-top: 2rem;" role="tablist">
+      <button class="discover-tab active" onclick="filterDiscover('all', this)" role="tab" aria-selected="true" data-i18n="discover.all">الكل</button>
+      <button class="discover-tab" onclick="filterDiscover('book', this)" role="tab" data-i18n="discover.books">📚 كتب</button>
+      <button class="discover-tab" onclick="filterDiscover('video', this)" role="tab" data-i18n="discover.videos">🎬 فيديو</button>
+      <button class="discover-tab" onclick="filterDiscover('article', this)" role="tab" data-i18n="discover.articles">📰 مقالات</button>
+      <button class="discover-tab" onclick="filterDiscover('site', this)" role="tab" data-i18n="discover.sites">🌐 مواقع</button>
+    </div>
+
+    <div class="discover-grid" id="discoverGrid">
+      <a href="https://www.amazon.com/s?k=Holy+Family+Egypt+pilgrimage" target="_blank" rel="noopener noreferrer" class="discover-card reveal" data-type="book">
+        <div class="discover-card-icon">📖</div>
+        <span class="discover-card-type" data-i18n="discover.books">كتاب مُوصى به</span>
+        <h3 class="discover-card-title" data-i18n="discover.book1Title">The Flight into Egypt: Holy Family & Sacred Sites</h3>
+        <p class="discover-card-desc" data-i18n="discover.book1Desc">دليل أكاديمي شامل يوثّق رحلة العائلة المقدسة عبر مصر مع خرائط وصور وشهادات تاريخية.</p>
+        <span class="ai-badge"><i class="fas fa-robot"></i> <span data-i18n="common.aiSuggested">مقترح بالذكاء الاصطناعي</span></span>
+      </a>
+
+      <a href="https://www.youtube.com/results?search_query=Holy+Family+Trail+Egypt" target="_blank" rel="noopener noreferrer" class="discover-card reveal" data-type="video">
+        <div class="discover-card-icon">🎬</div>
+        <span class="discover-card-type" data-i18n="discover.videos">فيديو وثائقي</span>
+        <h3 class="discover-card-title" data-i18n="discover.video1Title">وثائقي: على خطى العائلة المقدسة في مصر</h3>
+        <p class="discover-card-desc" data-i18n="discover.video1Desc">مجموعة وثائقيات مرئية تستعرض المحطات التاريخية والروحية للمسار المقدس عبر مصر.</p>
+        <span class="ai-badge"><i class="fas fa-robot"></i> <span data-i18n="common.aiSuggested">مقترح بالذكاء الاصطناعي</span></span>
+      </a>
+
+      <a href="https://www.experienceegypt.eg" target="_blank" rel="noopener noreferrer" class="discover-card reveal" data-type="site">
+        <div class="discover-card-icon">🌐</div>
+        <span class="discover-card-type" data-i18n="discover.sites">موقع رسمي</span>
+        <h3 class="discover-card-title" data-i18n="discover.site1Title">Experience Egypt – البوابة الرسمية للسياحة</h3>
+        <p class="discover-card-desc" data-i18n="discover.site1Desc">الموقع الرسمي لهيئة تنشيط السياحة المصرية مع جولات افتراضية ومعلومات مفصلة عن كل موقع.</p>
+        <span class="ai-badge"><i class="fas fa-robot"></i> <span data-i18n="common.aiSuggested">مقترح بالذكاء الاصطناعي</span></span>
+      </a>
+
+      <a href="https://www.copticorthodox.com" target="_blank" rel="noopener noreferrer" class="discover-card reveal" data-type="site">
+        <div class="discover-card-icon">✟</div>
+        <span class="discover-card-type" data-i18n="discover.sites">موقع ديني</span>
+        <h3 class="discover-card-title" data-i18n="discover.site2Title">موسوعة التراث القبطي الأرثوذكسي</h3>
+        <p class="discover-card-desc" data-i18n="discover.site2Desc">مصدر أكاديمي شامل للتراث القبطي، الليتورجيا، الآباء الرهبان، والكنائس الأثرية في مصر.</p>
+        <span class="ai-badge"><i class="fas fa-robot"></i> <span data-i18n="common.aiSuggested">مقترح بالذكاء الاصطناعي</span></span>
+      </a>
+
+      <a href="https://www.amazon.com/s?k=Coptic+Christianity+history" target="_blank" rel="noopener noreferrer" class="discover-card reveal" data-type="book">
+        <div class="discover-card-icon">📚</div>
+        <span class="discover-card-type" data-i18n="discover.books">كتاب تاريخي</span>
+        <h3 class="discover-card-title" data-i18n="discover.book2Title">The Coptic Church: 2000 Years of Christianity in Egypt</h3>
+        <p class="discover-card-desc" data-i18n="discover.book2Desc">مرجع علمي معمّق في تاريخ الكنيسة القبطية منذ أيامها الأولى حتى العصر الحديث، مع فصل عن مسار العائلة المقدسة.</p>
+        <span class="ai-badge"><i class="fas fa-robot"></i> <span data-i18n="common.aiSuggested">مقترح بالذكاء الاصطناعي</span></span>
+      </a>
+
+      <div class="discover-card reveal" data-type="article" style="cursor: default; opacity: 0.85;">
+        <div class="discover-card-icon" style="background: linear-gradient(135deg, var(--gold), #e8c05a);">✨</div>
+        <span class="discover-card-type" data-i18n="discover.articles">مقال مُقترح بالذكاء الاصطناعي</span>
+        <h3 class="discover-card-title" data-i18n="discover.moreTitle">اكتشف مواضيع أكثر</h3>
+        <p class="discover-card-desc" data-i18n="discover.moreDesc">استخدم قسم المدونة أعلاه لتوليد مواضيع جديدة بالذكاء الاصطناعي مرتبطة بالتراث والروحانية المسيحية في مصر.</p>
+        <span class="ai-badge"><i class="fas fa-sparkles"></i> <span data-i18n="common.autoGenerated">توليد تلقائي</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-section section" aria-label="دعوة لبدء الرحلة">
+  <div class="container">
+    <div class="reveal">
+      <div style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--gold-light);">✟</div>
+      <h2 data-i18n="cta.title">هل أنت مستعد لبدء رحلتك الروحية؟</h2>
+      <p data-i18n="cta.desc">خطّط رحلتك الآن إلى مسار العائلة المقدسة — تجربة روحية فريدة لن تُنسى في أرض مصر المباركة.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="trip-planner.html" class="btn-primary">
+          <i class="fas fa-route"></i>
+          <span data-i18n="cta.plan">خطط رحلتك الآن</span>
+        </a>
+        <a href="contact_us.html" class="btn-outline">
+          <i class="fas fa-envelope"></i>
+          <span data-i18n="cta.contact">تواصل معنا</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SYSTEMS BANNER ===================== -->
+<section class="systems-banner" aria-label="أنظمة التخطيط والحجز" style="background:linear-gradient(135deg,#0f2744 0%,#1a3a5c 50%,#0a1628 100%);padding:4rem 1.5rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\'%3E%3Cg fill=\'%23c9a84c\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+  <div style="max-width:1100px;margin:0 auto;position:relative;">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div style="display:inline-flex;align-items:center;gap:0.6rem;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:0.4rem 1.1rem;color:#f0d080;font-size:0.82rem;margin-bottom:1rem;">
+        <i class="fas fa-star"></i> <span data-i18n="systems.integratedTools">أدوات سياحية متكاملة</span>
+      </div>
+      <h2 style="font-family:'Amiri',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);color:#fff;margin-bottom:0.5rem;" data-i18n="systems.title">خطّط رحلتك · احجز برنامجك</h2>
+      <p style="color:rgba(255,255,255,0.65);font-size:0.95rem;max-width:520px;margin:0 auto;line-height:1.8;" data-i18n="systems.subtitle">
+        من اختيار المعالم وبناء المسار التلقائي، إلى الحجز الفوري مع أفضل البرامج السياحية الجاهزة
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:860px;margin:0 auto;">
+
+      <!-- Card 1: Trip Planner -->
+      <a href="trip-planner.html" style="text-decoration:none;display:block;background:rgba(255,255,255,0.06);border:1.5px solid rgba(201,168,76,0.25);border-radius:16px;padding:2rem;transition:all 0.3s;cursor:pointer;" 
+         onmouseover="this.style.background='rgba(201,168,76,0.12)';this.style.borderColor='rgba(201,168,76,0.6)';this.style.transform='translateY(-4px)';" 
+         onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(201,168,76,0.25)';this.style.transform='translateY(0)';">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,#c9a84c,#f0d080);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#0f2744;margin-bottom:1.25rem;">
+          <i class="fas fa-route"></i>
+        </div>
+        <h3 style="font-family:'Amiri',serif;font-size:1.3rem;color:#fff;margin-bottom:0.5rem;" data-i18n="systems.plannerTitle">مخطط رحلتك</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;" data-i18n="systems.plannerDesc">
+          اختر معالمك السياحية من 23 موقعاً حقيقياً، وسيبني النظام لك مساراً ذكياً مع خريطة تفاعلية وجدول يومي وتقدير التكاليف تلقائياً.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
+          <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature1">🗺️ خريطة تفاعلية</span>
+          <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature2">📅 جدول يومي</span>
+          <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature3">💰 تقدير التكلفة</span>
+          <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#f0d080;" data-i18n="systems.feature4">📤 مشاركة PDF</span>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,#c9a84c,#e8c05a);color:#0f2744;padding:0.65rem 1.4rem;border-radius:50px;font-weight:700;font-size:0.88rem;">
+          <i class="fas fa-arrow-left"></i> <span data-i18n="systems.startPlanning">ابدأ التخطيط</span>
+        </div>
+      </a>
+
+      <!-- Card 2: Booking -->
+      <a href="booking.html" style="text-decoration:none;display:block;background:rgba(255,255,255,0.06);border:1.5px solid rgba(42,82,152,0.4);border-radius:16px;padding:2rem;transition:all 0.3s;cursor:pointer;"
+         onmouseover="this.style.background='rgba(42,82,152,0.15)';this.style.borderColor='rgba(42,82,152,0.8)';this.style.transform='translateY(-4px)';"
+         onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(42,82,152,0.4)';this.style.transform='translateY(0)';">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,#2a5298,#1a3a5c);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#f0d080;margin-bottom:1.25rem;">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <h3 style="font-family:'Amiri',serif;font-size:1.3rem;color:#fff;margin-bottom:0.5rem;" data-i18n="systems.bookingTitle">حجز البرامج السياحية</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;" data-i18n="systems.bookingDesc">
+          8 برامج سياحية جاهزة من يوم واحد حتى أسبوعين، تشمل القاهرة والأقصر وأسوان والإسكندرية ومسار العائلة المقدسة مع نظام حجز متكامل.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
+          <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature1">🏨 فنادق 3-5 نجوم</span>
+          <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature2">💳 Stripe & PayPal</span>
+          <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature3">⭐ تقييمات العملاء</span>
+          <span style="background:rgba(42,82,152,0.2);border:1px solid rgba(42,82,152,0.3);border-radius:12px;padding:0.2rem 0.65rem;font-size:0.72rem;color:#93b4f0;" data-i18n="systems.bookingFeature4">📋 لوحة تحكم</span>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,#2a5298,#1a3a5c);color:#f0d080;padding:0.65rem 1.4rem;border-radius:50px;font-weight:700;font-size:0.88rem;border:1px solid rgba(201,168,76,0.3);">
+          <i class="fas fa-arrow-left"></i> <span data-i18n="systems.browsePrograms">استعرض البرامج</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" aria-label="تذييل الصفحة">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong data-i18n="site.name">مسار العائلة المقدسة</strong>
+        <em data-i18n="site.fullName">Holy Family Trail · Egypt</em>
+        <p data-i18n="site.tagline">رحلة روحية تاريخية عبر أرض مصر على خطى العائلة المقدسة — مسيرة ألفَي عام من الإيمان والتراث والسلام.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/experienceholyfamilytrial" class="social-link" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="روابط المسار">
+        <h4 data-i18n="footer.trail">المسار</h4>
+        <ul>
+          <li><a href="history.html" data-i18n="footer.history">تاريخ المسار</a></li>
+          <li><a href="trip-planner.html" data-i18n="nav.tripPlanner">مخطط رحلتك</a></li>
+          <li><a href="gallery.html" data-i18n="gallery.pageTitle">معرض الصور</a></li>
+          <li><a href="faq.html" data-i18n="footer.faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="روابط الوجهات">
+        <h4 data-i18n="nav.destinations">الوجهات</h4>
+        <ul>
+          <li><a href="sharqia.html" data-i18n="nav.sharqia">الشرقية والدلتا</a></li>
+          <li><a href="cairo.html" data-i18n="nav.cairo">القاهرة</a></li>
+          <li><a href="beheira.html" data-i18n="nav.beheira">وادي النطرون</a></li>
+          <li><a href="minya.html" data-i18n="nav.minya">المنيا</a></li>
+          <li><a href="asyut.html" data-i18n="nav.asyut">أسيوط</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">تواصل معنا</h4>
+        <ul>
+          <li><a href="mailto:info@holyfamilytrail.com"><i class="fas fa-envelope"></i> info@holyfamilytrail.com</a></li>
+          <li><a href="tel:+20-01062210977"><i class="fas fa-phone"></i> +20 01062210977</a></li>
+          <li><a href="contact_us.html" data-i18n="footer.contactUs">نموذج التواصل</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-i18n="footer.copyright">© 2025 مسار العائلة المقدسة – Holy Family Trail Egypt. جميع الحقوق محفوظة.</p>
+      <p>
+        <a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a> &nbsp;·&nbsp;
+        <a href="terms.html" data-i18n="footer.terms">الشروط والأحكام</a> &nbsp;·&nbsp;
+        <span data-i18n="footer.keywords">pilgrimage · heritage · spirituality · Egypt · Coptic</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+// ======= STARS =======
+(function createStars() {
+  const container = document.getElementById('starField');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --dur: ${Math.random() * 4 + 2}s;
+      --op: ${Math.random() * 0.6 + 0.3};
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    container.appendChild(star);
+  }
+})();
+
+// ======= SCROLL EFFECTS =======
+const header = document.getElementById('header');
+const progressBar = document.getElementById('progressBar');
+const backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const maxScroll = document.body.scrollHeight - window.innerHeight;
+
+  header.classList.toggle('scrolled', scrollY > 80);
+  progressBar.style.width = (scrollY / maxScroll * 100) + '%';
+  backTop.classList.toggle('visible', scrollY > 600);
+});
+
+// ======= REVEAL OBSERVER =======
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ======= MOBILE MENU =======
+const toggle = document.getElementById('mobileToggle');
+const navMenu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+  navMenu.classList.toggle('open');
+  const isOpen = navMenu.classList.contains('open');
+  toggle.setAttribute('aria-expanded', isOpen);
+  toggle.querySelector('i').className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+});
+document.querySelectorAll('.dropdown-toggle').forEach(btn => {
+  btn.addEventListener('click', e => {
+    if (window.innerWidth <= 768) {
+      e.preventDefault();
+      btn.closest('.dropdown').classList.toggle('open');
+    }
+  });
+});
+
+// ======= HERO MAP (Leaflet) with i18n support =======
+// ======= HERO MAP (Leaflet) =======
+document.addEventListener('DOMContentLoaded', () => {
+  const mapEl = document.getElementById('hero-map');
+  if (mapEl && typeof L !== 'undefined') {
+    const map = L.map('hero-map', { scrollWheelZoom: false }).setView([27.5, 31.0], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    const goldIcon = L.divIcon({
+      className: '',
+      html: `<div style="
+        width: 32px; height: 32px;
+        background: linear-gradient(135deg, #c9a84c, #f0d080);
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        border: 3px solid #fff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      "></div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -36]
+    });
+
+    const stops = [
+      { coords: [30.582, 31.528], name: 'تل بسطا', name_en: 'Tel Basta', region: 'الشرقية', desc: 'أولى محطات العائلة المقدسة، موقع معجزة نبع الماء', page: 'sharqia.html' },
+      { coords: [30.340, 30.290], name: 'وادي النطرون', name_en: 'Wadi Natrun', region: 'البحيرة', desc: 'مهد الرهبنة المسيحية في العالم', page: 'beheira.html' },
+      { coords: [30.005, 31.230], name: 'القاهرة – مصر القديمة', name_en: 'Old Cairo', region: 'القاهرة', desc: 'الكنيسة المعلقة، دير الشمع، كنيسة أبو سيفين', page: 'cairo.html' },
+      { coords: [28.070, 30.820], name: 'جبل الطير', name_en: 'Gabal El Tayr', region: 'المنيا', desc: 'موقع أثر الكف المقدسة في الصخر', page: 'minya.html' },
+      { coords: [27.140, 31.130], name: 'دير المحرق', name_en: 'Deir El Muharraq', region: 'أسيوط', desc: 'المحطة الأخيرة – أقامت فيها العائلة المقدسة 6 أشهر', page: 'asyut.html' },
+    ];
+
+    stops.forEach((stop, i) => {
+      L.marker(stop.coords, { icon: goldIcon })
+        .addTo(map)
+        .bindPopup(`
+          <div style="font-family: 'Tajawal', sans-serif; direction: rtl; min-width: 200px;">
+            <div style="background: #1a3a5c; color: #c9a84c; padding: 8px 12px; margin: -8px -8px 8px; border-radius: 4px 4px 0 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;">المحطة ${i + 1} · ${stop.region}</div>
+            <strong style="color: #1a3a5c; font-size: 1rem;">${stop.name}</strong>
+            <p class="ai-popup-desc" style="font-size:0.82rem; color:#555; margin:6px 0 8px; font-style:italic; padding:6px; background:#f9f6ee; border-radius:4px; border-right: 3px solid #c9a84c;">${stop.desc}</p>
+            <a href="${stop.page}" style="background: #1a3a5c; color: #c9a84c; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; display: inline-block;">اكتشف المزيد →</a>
+          </div>
+        `);
+    });
+
+    // Draw route line
+    const routeCoords = stops.map(s => s.coords);
+    L.polyline(routeCoords, {
+      color: '#c9a84c',
+      weight: 3,
+      opacity: 0.7,
+      dashArray: '8, 8'
+    }).addTo(map);
+  }
+});
+
+// ======= AI GALLERY =======
+const galleryData = [
+  { emoji: '⛪', bg: 'linear-gradient(135deg, #1a3a5c, #2a5298)', h: 180, alt: 'الكنيسة المعلقة في مصر القديمة بالقاهرة – إحدى أقدم كنائس أفريقيا على مسار العائلة المقدسة', region: 'القاهرة' },
+  { emoji: '🌄', bg: 'linear-gradient(135deg, #c9a84c, #8b6020)', h: 240, alt: 'جبل الطير في المنيا – موقع أثر الكف المقدسة ومحطة روحية على مسار العائلة المقدسة في مصر', region: 'المنيا' },
+  { emoji: '🏛️', bg: 'linear-gradient(135deg, #2e6b4a, #1a3a5c)', h: 200, alt: 'دير وادي النطرون في البحيرة – مهد الرهبنة المسيحية وجزء من Holy Family Trail Egypt', region: 'البحيرة' },
+  { emoji: '✟', bg: 'linear-gradient(135deg, #8b3a52, #1a3a5c)', h: 160, alt: 'أيقونة قبطية تراثية من أديرة مصر – فن روحي يمتد لألفي عام في مسار العائلة المقدسة', region: 'التراث القبطي' },
+  { emoji: '🕯️', bg: 'linear-gradient(135deg, #4a2060, #1a3a5c)', h: 220, alt: 'قنديل وشموع في دير المحرق بأسيوط – المحطة الأخيرة والأقدس في pilgrimage route Egypt', region: 'أسيوط' },
+  { emoji: '🌿', bg: 'linear-gradient(135deg, #1a5c3a, #2a5298)', h: 190, alt: 'بيئة طبيعية هادئة حول أحد أديرة وادي النطرون – روحانية وطبيعة على Holy Family Trail', region: 'البحيرة' },
+  { emoji: '🕍', bg: 'linear-gradient(135deg, #1a3a5c, #4a3a1a)', h: 170, alt: 'كنيسة أثرية في مصر القديمة – Coptic heritage site along the Holy Family journey in Egypt', region: 'القاهرة' },
+  { emoji: '⭐', bg: 'linear-gradient(135deg, #c9a84c, #1a3a5c)', h: 230, alt: 'نجمة الميلاد تُزيّن إحدى كنائس مسار العائلة المقدسة – رمز روحي على درب الإيمان في مصر', region: 'الرموز الروحية' },
+];
+
+const galleryContainer = document.getElementById('galleryMasonry');
+if (galleryContainer) {
+  galleryData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.setAttribute('role', 'listitem');
+    div.innerHTML = `
+      <div class="gallery-placeholder" style="height:${item.h}px; background: ${item.bg};">
+        <span style="font-size: ${item.h / 4}px; opacity: 0.8;">${item.emoji}</span>
+      </div>
+      <span class="ai-alt-tag">AI-ALT ✦</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-icon"><i class="fas fa-expand-alt"></i></div>
+        <p class="gallery-alt-text">${item.region}: ${item.alt.substring(0, 60)}...</p>
+      </div>
+    `;
+    div.setAttribute('aria-label', item.alt);
+    div.title = item.alt;
+    galleryContainer.appendChild(div);
+  });
+}
+
+// ======= AI STORY GENERATOR =======
+const storyTemplates = [
+  (name, site, feeling) => `في لحظة خاشعة لن تُمحى من الذاكرة، وقف${name ? ' ' + name : ' الحاج'} على أعتاب ${site} — وكأن الزمن توقف عند ذلك العتبة المقدسة. "${feeling || 'شعرت بأن الجدران تهمس لي بآلاف الصلوات التي تصاعدت منها عبر القرون'}" — شهادة روحية عميقة من قلب مسار العائلة المقدسة في مصر. 🕊️`,
+  (name, site, feeling) => `يحكي ${name || 'أحد الحجاج'} عن زيارته لـ${site}: "${feeling || 'لم أكن أعلم أن الحجر يستطيع أن يتكلم، حتى لمست جدران هذا المكان المقدس وأحسست بنبض التاريخ خلاله'}" — رحلة لم تكن مجرد سياحة، بل كانت عودة إلى الجذور الروحية الأولى. #HolyFamilyTrail #Egypt`,
+  (name, site, feeling) => `"${feeling || 'جئت باحثًا عن التاريخ، ووجدت نفسي أعود ببركة من نوع آخر — بركة الأرض المقدسة'}" — هذا ما شاركه ${name || 'زائر من بلاد بعيدة'} بعد رحلته إلى ${site}. إن مسار العائلة المقدسة عبر مصر هو أكثر من مسار سياحي — إنه جسر بين السماء والأرض. ✟`,
+];
+
+let lastGeneratedStory = '';
+
+async function generateStory() {
+  const name = document.getElementById('visitorName').value.trim();
+  const site = document.getElementById('visitedSite').value;
+  const feeling = document.getElementById('visitorFeeling').value.trim();
+  const output = document.getElementById('storyOutput');
+  const btn = document.getElementById('generateStory');
+  const shareActions = document.getElementById('shareActions');
+
+  if (!site) { showToast('⚠️ الرجاء اختيار الموقع الذي زرته'); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="ai-loading">يكتب الذكاء الاصطناعي...</span>';
+  output.style.display = 'block';
+  output.className = 'ai-output-box visible';
+  output.innerHTML = '<span class="ai-loading">جارٍ صياغة شهادتك الروحية</span>';
+
+  // Call Claude API
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `أنت كاتب روحي متخصص في مسار العائلة المقدسة في مصر. اكتب شهادة روحية ملهمة باللغة العربية الفصيحة بناءً على المعلومات التالية:
+- اسم الزائر: ${name || 'حاج'}
+- الموقع الذي زاره: ${site}
+- انطباعه: ${feeling || 'تجربة روحية لا توصف'}
+
+اكتب شهادة جميلة (3-4 جمل) تُعبّر عن التجربة الروحية بأسلوب أدبي راقٍ، تذكر اسم الموقع ومسار العائلة المقدسة، وتختم بعبارة ملهمة قابلة للمشاركة على وسائل التواصل. لا تضف أي مقدمات أو شروحات، فقط الشهادة مباشرة.`
+        }]
+      })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const text = data.content?.find(b => b.type === 'text')?.text || fallbackStory(name, site, feeling);
+      lastGeneratedStory = text;
+      output.textContent = text;
+    } else {
+      throw new Error('API error');
+    }
+  } catch {
+    // Fallback to local templates
+    const template = storyTemplates[Math.floor(Math.random() * storyTemplates.length)];
+    lastGeneratedStory = template(name, site, feeling);
+    typewriterEffect(output, lastGeneratedStory);
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> توليد شهادتي';
+  shareActions.style.display = 'flex';
+  showToast('✨ تمت صياغة شهادتك الروحية!');
+}
+
+function typewriterEffect(el, text) {
+  el.textContent = '';
+  let i = 0;
+  const timer = setInterval(() => {
+    if (i < text.length) { el.textContent += text[i++]; }
+    else clearInterval(timer);
+  }, 18);
+}
+
+function fallbackStory(name, site, feeling) {
+  const t = storyTemplates[Math.floor(Math.random() * storyTemplates.length)];
+  return t(name, site, feeling);
+}
+
+function copyStory() {
+  if (!lastGeneratedStory) return;
+  navigator.clipboard.writeText(lastGeneratedStory).then(() => showToast('✅ تم النسخ!'));
+}
+function shareWhatsApp() {
+  window.open('https://wa.me/?text=' + encodeURIComponent(lastGeneratedStory + '\n\n🌐 holyfamilytrail.netlify.app'));
+}
+function shareTwitter() {
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(lastGeneratedStory.substring(0, 240) + ' #HolyFamilyTrail #Egypt'));
+}
+
+// ======= AI BLOG TOPICS =======
+const aiTopics = [
+  'معجزات العائلة المقدسة عبر المحطات الخمس',
+  'دليل الحاج المسيحي لزيارة مصر: أفضل المواسم والترتيبات',
+  'فن الأيقونة القبطية: لغة الروح في الألوان',
+  'رهبان الصحراء المصرية: بدايات الرهبنة المسيحية العالمية',
+  'أديرة وادي النطرون: بين الصمت والتأمل والتاريخ',
+  'المطبخ القبطي: أكلات الصيام والأعياد على مسار العائلة المقدسة',
+  'Holy Family Trail vs Camino de Santiago: Comparing Sacred Journeys',
+  'أثر الكف المقدسة في جبل الطير: شاهد حجري على رحلة الإيمان',
+  'دير المحرق: عندما يصبح مكان الإقامة محراب التاريخ',
+  'السياحة الروحية في مصر: تجربة تتجاوز حدود السياحة التقليدية',
+];
+
+function suggestTopics() {
+  const panel = document.getElementById('topicsPanel');
+  const chips = document.getElementById('topicChips');
+  panel.classList.add('visible');
+  chips.innerHTML = '';
+  const shuffled = aiTopics.sort(() => 0.5 - Math.random()).slice(0, 6);
+  shuffled.forEach(topic => {
+    const chip = document.createElement('button');
+    chip.className = 'topic-chip';
+    chip.textContent = topic;
+    chip.onclick = () => showToast('💡 موضوع مختار: ' + topic.substring(0, 30) + '...');
+    chips.appendChild(chip);
+  });
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ======= DISCOVER FILTER =======
+function filterDiscover(type, btn) {
+  document.querySelectorAll('.discover-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.discover-card').forEach(card => {
+    if (type === 'all' || card.dataset.type === type) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// ======= TOAST =======
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.innerHTML = '<i class="fas fa-info-circle"></i> ' + message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ======= LAZY LOAD IMAGES =======
+if ('loading' in HTMLImageElement.prototype) {
+  document.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; });
+} else {
+  const imgObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.src = e.target.dataset.src; obs.unobserve(e.target); }
+    });
+  });
+  document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
+}
+</script>
+
+<!-- ===================== i18n Script ===================== -->
+<script src="js/i18n.js"></script>
+
+</body>
+</html>
